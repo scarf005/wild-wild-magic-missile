@@ -1,12 +1,4 @@
-export type TerrainTile =
-  | "grass"
-  | "clover"
-  | "wild-grass"
-  | "dirt"
-  | "dirt-road"
-  | "road-edge"
-  | "gravel"
-  | "concrete"
+export type TerrainTile = "grass" | "clover" | "wild-grass" | "dirt" | "dirt-road" | "road-edge" | "gravel" | "concrete"
 
 export interface MapObstacleBlueprint {
   kind: "warehouse" | "wall" | "box" | "high-tier-box" | "rock"
@@ -29,13 +21,7 @@ export interface TerrainMap {
   pickupSpawnPoints: PickupSpawnPoint[]
 }
 
-const TILE_IDS: TerrainTile[] = [
-  "dirt",
-  "dirt-road",
-  "road-edge",
-  "gravel",
-  "concrete",
-]
+const TILE_IDS: TerrainTile[] = ["dirt", "dirt-road", "road-edge", "gravel", "concrete"]
 
 const WEIGHTS: Record<TerrainTile, number> = {
   grass: 0,
@@ -267,10 +253,8 @@ const createWarehouseBlueprints = (size: number, paths: boolean[][]) => {
       continue
     }
 
-    const tiles = Array.from(
-      { length: height },
-      (_, row) =>
-        Array.from({ length: width }, (_, col) => row === 0 || col === 0 || row === height - 1 || col === width - 1),
+    const tiles = Array.from({ length: height }, (_, row) =>
+      Array.from({ length: width }, (_, col) => row === 0 || col === 0 || row === height - 1 || col === width - 1),
     )
     const entrance = randomInt(0, 3)
     if (entrance === 0) {
@@ -362,16 +346,15 @@ const createRoadsideStructureBlueprints = (size: number, paths: boolean[][], blo
     }
 
     const worldRect = gridRectToWorldRect(left, top, width, height, size)
-    const blockedByStructures = blocked.some((structure) => rectsOverlap(worldRect, structure, 2.2)) ||
+    const blockedByStructures =
+      blocked.some((structure) => rectsOverlap(worldRect, structure, 2.2)) ||
       compounds.some((existing) => rectsOverlap(worldRect, existing, 2.2))
     if (blockedByStructures) {
       continue
     }
 
-    const tiles = Array.from(
-      { length: height },
-      (_, row) =>
-        Array.from({ length: width }, (_, col) => row === 0 || col === 0 || row === height - 1 || col === width - 1),
+    const tiles = Array.from({ length: height }, (_, row) =>
+      Array.from({ length: width }, (_, col) => row === 0 || col === 0 || row === height - 1 || col === width - 1),
     )
 
     const firstEntrance = randomInt(0, 3)
@@ -508,7 +491,7 @@ const createWallBlueprints = (size: number, paths: boolean[][], blockedStructure
 
     const wallRect = gridRectToWorldRect(left, top, width, height, size)
     const blockedByStructure = blockedStructures.some((structure) =>
-      rectsOverlap(wallRect, structure, onRoad ? 0.35 : 0.55)
+      rectsOverlap(wallRect, structure, onRoad ? 0.35 : 0.55),
     )
     if (blockedByStructure) {
       continue
@@ -576,7 +559,8 @@ const createRockBlueprints = (size: number, paths: boolean[][], blocked: MapObst
   return rocks
 }
 
-const createPickupSpawnPoints = (_size: number, _paths: boolean[][], _obstacles: MapObstacleBlueprint[]) => [] as PickupSpawnPoint[]
+const createPickupSpawnPoints = (_size: number, _paths: boolean[][], _obstacles: MapObstacleBlueprint[]) =>
+  [] as PickupSpawnPoint[]
 
 const pickWeighted = (choices: TerrainTile[]) => {
   let total = 0
@@ -672,9 +656,8 @@ export const createBarrenGardenMap = (size: number) => {
     collapse(pickX, pickY)
   }
 
-  const tiles = Array.from(
-    { length: size },
-    (_, y) => Array.from({ length: size }, (_, x) => [...wave[y][x]][0] ?? "grass"),
+  const tiles = Array.from({ length: size }, (_, y) =>
+    Array.from({ length: size }, (_, x) => [...wave[y][x]][0] ?? "grass"),
   )
 
   const roads = applyRoadNetwork(tiles)

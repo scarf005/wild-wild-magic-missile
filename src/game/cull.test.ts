@@ -1,10 +1,9 @@
-/// <reference lib="deno.ns" />
-
-import { assertEquals } from "jsr:@std/assert"
+import { assertEquals } from "@std/assert"
+import { test } from "vite-plus/test"
 
 import { buildCullBounds, isInsideCullBounds } from "./cull.ts"
 
-Deno.test("buildCullBounds expands with padding", () => {
+test("buildCullBounds expands with padding", () => {
   const withoutPadding = buildCullBounds(0, 0, 0)
   const withPadding = buildCullBounds(0, 0, 2)
 
@@ -14,7 +13,7 @@ Deno.test("buildCullBounds expands with padding", () => {
   assertEquals(withPadding.maxY > withoutPadding.maxY, true)
 })
 
-Deno.test("isInsideCullBounds applies additional object padding", () => {
+test("isInsideCullBounds applies additional object padding", () => {
   const bounds = buildCullBounds(0, 0, 0)
   const xOutside = bounds.maxX + 0.2
 

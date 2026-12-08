@@ -24,10 +24,7 @@ const toPercent = (value: number, total: number) => {
   return (100 * Math.max(0, value)) / total
 }
 
-export const sameRenderPathProfileSnapshot = (
-  left: RenderPathProfileSnapshot,
-  right: RenderPathProfileSnapshot,
-) => {
+export const sameRenderPathProfileSnapshot = (left: RenderPathProfileSnapshot, right: RenderPathProfileSnapshot) => {
   return (
     left.frames === right.frames &&
     left.pickupVisibleFrames === right.pickupVisibleFrames &&
@@ -39,9 +36,7 @@ export const sameRenderPathProfileSnapshot = (
   )
 }
 
-export const cloneRenderPathProfileSnapshot = (
-  source: RenderPathProfileSnapshot,
-): RenderPathProfileSnapshot => {
+export const cloneRenderPathProfileSnapshot = (source: RenderPathProfileSnapshot): RenderPathProfileSnapshot => {
   return {
     frames: source.frames,
     pickupVisibleFrames: source.pickupVisibleFrames,

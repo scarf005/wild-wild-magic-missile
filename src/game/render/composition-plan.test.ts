@@ -1,6 +1,5 @@
-/// <reference lib="deno.ns" />
-
-import { assertEquals } from "jsr:@std/assert"
+import { assertEquals } from "@std/assert"
+import { test } from "vite-plus/test"
 
 import { decideRenderFxCompositionPlan, recordRenderPathProfileFrame } from "./composition-plan.ts"
 import type { RenderPathProfile } from "../world/state.ts"
@@ -15,7 +14,7 @@ const createProfile = (): RenderPathProfile => ({
   splitCompositeFrames: 0,
 })
 
-Deno.test("decideRenderFxCompositionPlan selects combined composite when pickups are hidden and obstacle fx is rendered", () => {
+test("decideRenderFxCompositionPlan selects combined composite when pickups are hidden and obstacle fx is rendered", () => {
   const plan = decideRenderFxCompositionPlan(false, true)
 
   assertEquals(plan.renderObstacleToContext, false)
@@ -23,7 +22,7 @@ Deno.test("decideRenderFxCompositionPlan selects combined composite when pickups
   assertEquals(plan.runPostPickupTrailPass, false)
 })
 
-Deno.test("decideRenderFxCompositionPlan selects split pass when pickups are visible", () => {
+test("decideRenderFxCompositionPlan selects split pass when pickups are visible", () => {
   const plan = decideRenderFxCompositionPlan(true, true)
 
   assertEquals(plan.renderObstacleToContext, true)
@@ -31,7 +30,7 @@ Deno.test("decideRenderFxCompositionPlan selects split pass when pickups are vis
   assertEquals(plan.runPostPickupTrailPass, true)
 })
 
-Deno.test("decideRenderFxCompositionPlan keeps fallback path when pickups are hidden and obstacle fx is not rendered", () => {
+test("decideRenderFxCompositionPlan keeps fallback path when pickups are hidden and obstacle fx is not rendered", () => {
   const plan = decideRenderFxCompositionPlan(false, false)
 
   assertEquals(plan.renderObstacleToContext, false)
@@ -39,7 +38,7 @@ Deno.test("decideRenderFxCompositionPlan keeps fallback path when pickups are hi
   assertEquals(plan.runPostPickupTrailPass, false)
 })
 
-Deno.test("decideRenderFxCompositionPlan still runs split path when pickups are visible and obstacle fx is not rendered", () => {
+test("decideRenderFxCompositionPlan still runs split path when pickups are visible and obstacle fx is not rendered", () => {
   const plan = decideRenderFxCompositionPlan(true, false)
 
   assertEquals(plan.renderObstacleToContext, true)
@@ -47,7 +46,7 @@ Deno.test("decideRenderFxCompositionPlan still runs split path when pickups are 
   assertEquals(plan.runPostPickupTrailPass, true)
 })
 
-Deno.test("recordRenderPathProfileFrame counts merged composite frames", () => {
+test("recordRenderPathProfileFrame counts merged composite frames", () => {
   const profile = createProfile()
   const plan = decideRenderFxCompositionPlan(false, true)
 
@@ -61,7 +60,7 @@ Deno.test("recordRenderPathProfileFrame counts merged composite frames", () => {
   assertEquals(profile.splitCompositeFrames, 0)
 })
 
-Deno.test("recordRenderPathProfileFrame counts split composite frames", () => {
+test("recordRenderPathProfileFrame counts split composite frames", () => {
   const profile = createProfile()
   const plan = decideRenderFxCompositionPlan(true, true)
 
@@ -75,7 +74,7 @@ Deno.test("recordRenderPathProfileFrame counts split composite frames", () => {
   assertEquals(profile.splitCompositeFrames, 1)
 })
 
-Deno.test("recordRenderPathProfileFrame does not count merged or split composite when trail rendering is skipped", () => {
+test("recordRenderPathProfileFrame does not count merged or split composite when trail rendering is skipped", () => {
   const profile = createProfile()
   const plan = decideRenderFxCompositionPlan(false, false)
 

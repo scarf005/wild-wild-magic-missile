@@ -149,11 +149,7 @@ export const updateAI = (world: WorldState, dt: number, deps: UpdateAIDeps) => {
           ? Math.sin(nowMs * 0.0016 + botIndex * 0.5) * 0.012
           : Math.sin(nowMs * 0.0032 + botIndex * 1.9) * 0.065
         : Math.sin(nowMs * 0.001 + botIndex)
-      const homingSpeedScale = isSurvivorSwarm
-        ? isSurvivorSpider
-          ? 0.96
-          : 0.98
-        : 1
+      const homingSpeedScale = isSurvivorSwarm ? (isSurvivorSpider ? 0.96 : 0.98) : 1
       const pursuitBias = isSurvivorSwarm
         ? isSurvivorSpider
           ? 0.95 + clamp((8 - distanceToTarget) / 8, 0, 0.08)
@@ -170,7 +166,7 @@ export const updateAI = (world: WorldState, dt: number, deps: UpdateAIDeps) => {
         distanceToTarget,
         dt,
         nowMs,
-        isSurvivorSwarm ? isSurvivorSpider ? 0.12 : 0.06 : 0,
+        isSurvivorSwarm ? (isSurvivorSpider ? 0.12 : 0.06) : 0,
       )
       const farBias = clamp((distanceToTarget - 8) / 24, 0, 1)
       const aimAlignment = bot.aim.x * towardX + bot.aim.y * towardY
@@ -184,19 +180,13 @@ export const updateAI = (world: WorldState, dt: number, deps: UpdateAIDeps) => {
           ? lerp(0.04, 0.2, farBias)
           : lerp(0.015, 0.12, farBias)
         : lerp(0.02, 0.16, farBias)
-      const attackRange = isSurvivorSwarm
-        ? isSurvivorSpider
-          ? 18
-          : 30
-        : 32
+      const attackRange = isSurvivorSwarm ? (isSurvivorSpider ? 18 : 30) : 32
 
       if (distanceToTarget < attackRange && aimAlignment > requiredAlignment && Math.random() > hesitationChance) {
         deps.firePrimary(bot.id)
       }
 
-      const throwChance = isSurvivorSwarm
-        ? isSurvivorMosquito ? 0.007 : 0.002
-        : 0.014
+      const throwChance = isSurvivorSwarm ? (isSurvivorMosquito ? 0.007 : 0.002) : 0.014
       if (distanceToTarget < 12 && Math.random() < throwChance) {
         deps.throwSecondary(bot.id)
       }
@@ -226,11 +216,7 @@ export const updateAI = (world: WorldState, dt: number, deps: UpdateAIDeps) => {
       }
     }
 
-    const velocityResponse = isSurvivorSwarm
-      ? isSurvivorSpider
-        ? 13
-        : 18
-      : 16
+    const velocityResponse = isSurvivorSwarm ? (isSurvivorSpider ? 13 : 18) : 16
     bot.velocity.x = lerp(bot.velocity.x, desiredVelocityX, clamp(dt * velocityResponse, 0, 1))
     bot.velocity.y = lerp(bot.velocity.y, desiredVelocityY, clamp(dt * velocityResponse, 0, 1))
 

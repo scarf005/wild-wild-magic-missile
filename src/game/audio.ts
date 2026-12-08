@@ -70,7 +70,8 @@ export class AudioDirector {
     this.gameplayTrack.currentTime = 0
     this.gameplayTrack.muted = true
     this.menuTrack.muted = false
-    this.menuTrack.play()
+    this.menuTrack
+      .play()
       .then(() => {
         this.mode = "menu"
       })
@@ -86,7 +87,8 @@ export class AudioDirector {
     this.menuTrack.currentTime = 0
     this.menuTrack.muted = true
     this.gameplayTrack.muted = false
-    this.gameplayTrack.play()
+    this.gameplayTrack
+      .play()
       .then(() => {
         this.mode = "gameplay"
       })
@@ -278,7 +280,8 @@ export class SfxSynth {
       }
     }
     sample.volume = Math.max(0, Math.min(1, baseVolume * this.effectsVolume))
-    sample.play()
+    sample
+      .play()
       .then(() => {
         if (endAt <= startAt) {
           return

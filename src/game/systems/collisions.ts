@@ -171,13 +171,7 @@ export interface ObstacleDamageDeps {
   onObstacleDestroyed?: (x: number, y: number, material: number) => void
 }
 
-const sampleObstacleRay = (
-  world: WorldState,
-  fromX: number,
-  fromY: number,
-  toX: number,
-  toY: number,
-) => {
+const sampleObstacleRay = (world: WorldState, fromX: number, fromY: number, toX: number, toY: number) => {
   const dx = toX - fromX
   const dy = toY - fromY
   const steps = Math.max(1, Math.ceil(Math.max(Math.abs(dx), Math.abs(dy)) * 4))

@@ -8,8 +8,8 @@ export interface CullBounds {
 }
 
 export const buildCullBounds = (cameraX: number, cameraY: number, padding = 0): CullBounds => {
-  const halfViewX = VIEW_WIDTH * 0.5 / WORLD_SCALE + padding
-  const halfViewY = VIEW_HEIGHT * 0.5 / WORLD_SCALE + padding
+  const halfViewX = (VIEW_WIDTH * 0.5) / WORLD_SCALE + padding
+  const halfViewY = (VIEW_HEIGHT * 0.5) / WORLD_SCALE + padding
   return {
     minX: cameraX - halfViewX,
     maxX: cameraX + halfViewX,
@@ -20,9 +20,6 @@ export const buildCullBounds = (cameraX: number, cameraY: number, padding = 0): 
 
 export const isInsideCullBounds = (x: number, y: number, bounds: CullBounds, padding = 0) => {
   return (
-    x >= bounds.minX - padding &&
-    x <= bounds.maxX + padding &&
-    y >= bounds.minY - padding &&
-    y <= bounds.maxY + padding
+    x >= bounds.minX - padding && x <= bounds.maxX + padding && y >= bounds.minY - padding && y <= bounds.maxY + padding
   )
 }

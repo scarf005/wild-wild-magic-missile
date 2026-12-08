@@ -130,86 +130,14 @@ const palette = {
 }
 
 const weaponSprites: Record<PrimaryWeaponId, SpriteRow[]> = {
-  pistol: [
-    "........",
-    "..kk....",
-    "..kMkk..",
-    "..kMMk..",
-    "...kMk..",
-    "...kmy..",
-    "....k...",
-    "........",
-  ],
-  assault: [
-    "........",
-    ".kkk....",
-    ".kMMkkkk",
-    ".kMMMMMk",
-    "..kMMkkk",
-    "...ky...",
-    "...k....",
-    "........",
-  ],
-  shotgun: [
-    "........",
-    ".kkkk...",
-    ".kMMMk..",
-    ".kMMMMkk",
-    "..kMMMk.",
-    "...kWy..",
-    "...k....",
-    "........",
-  ],
-  flamethrower: [
-    "........",
-    "..cc....",
-    ".ckCCk..",
-    ".ckMMkkk",
-    "..kMMMk.",
-    "...kry..",
-    "...k....",
-    "........",
-  ],
-  "auto-shotgun": [
-    "........",
-    ".kkkk...",
-    ".kMMMk..",
-    ".kMMMMkk",
-    "..kMMMk.",
-    "...kWy..",
-    "...k....",
-    "........",
-  ],
-  "battle-rifle": [
-    "........",
-    ".kkk....",
-    ".kMMkkkk",
-    ".kMMMMMk",
-    "..kMMkkk",
-    "...ky...",
-    "...k....",
-    "........",
-  ],
-  "grenade-launcher": [
-    "........",
-    "..kk....",
-    ".kMMkkkk",
-    ".kMMMNMk",
-    "..kMMkk.",
-    "...kWy..",
-    "...k....",
-    "........",
-  ],
-  "rocket-launcher": [
-    "........",
-    "..cc....",
-    ".ckCCkkk",
-    ".ckMMNMk",
-    "..kMMMk.",
-    "...kry..",
-    "...k....",
-    "........",
-  ],
+  pistol: ["........", "..kk....", "..kMkk..", "..kMMk..", "...kMk..", "...kmy..", "....k...", "........"],
+  assault: ["........", ".kkk....", ".kMMkkkk", ".kMMMMMk", "..kMMkkk", "...ky...", "...k....", "........"],
+  shotgun: ["........", ".kkkk...", ".kMMMk..", ".kMMMMkk", "..kMMMk.", "...kWy..", "...k....", "........"],
+  flamethrower: ["........", "..cc....", ".ckCCk..", ".ckMMkkk", "..kMMMk.", "...kry..", "...k....", "........"],
+  "auto-shotgun": ["........", ".kkkk...", ".kMMMk..", ".kMMMMkk", "..kMMMk.", "...kWy..", "...k....", "........"],
+  "battle-rifle": ["........", ".kkk....", ".kMMkkkk", ".kMMMMMk", "..kMMkkk", "...ky...", "...k....", "........"],
+  "grenade-launcher": ["........", "..kk....", ".kMMkkkk", ".kMMMNMk", "..kMMkk.", "...kWy..", "...k....", "........"],
+  "rocket-launcher": ["........", "..cc....", ".ckCCkkk", ".ckMMNMk", "..kMMMk.", "...kry..", "...k....", "........"],
 }
 
 const grenadeSprite: SpriteRow[] = [
@@ -257,7 +185,7 @@ const draw = (
   }
 
   const size = sprite.length
-  const half = (size * pixelSize) * 0.5
+  const half = size * pixelSize * 0.5
   for (let row = 0; row < size; row += 1) {
     const line = sprite[row]
     for (let col = 0; col < line.length; col += 1) {
@@ -272,12 +200,7 @@ const draw = (
       }
 
       context.fillStyle = color
-      context.fillRect(
-        x - half + col * pixelSize,
-        y - half + row * pixelSize,
-        pixelSize,
-        pixelSize,
-      )
+      context.fillRect(x - half + col * pixelSize, y - half + row * pixelSize, pixelSize, pixelSize)
     }
   }
 }
@@ -318,12 +241,7 @@ export const drawItemPickupSprite = (
   context.fillRect(x - size, y - size, size * 2, size * 2)
 }
 
-export const drawGrenadeSprite = (
-  context: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  size = 0.08,
-) => {
+export const drawGrenadeSprite = (context: CanvasRenderingContext2D, x: number, y: number, size = 0.08) => {
   if (drawItemSpritePng(context, "grenade", x, y, size)) {
     return
   }
@@ -331,12 +249,7 @@ export const drawGrenadeSprite = (
   draw(context, grenadeSprite, x, y, size)
 }
 
-export const drawMolotovSprite = (
-  context: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  size = 0.08,
-) => {
+export const drawMolotovSprite = (context: CanvasRenderingContext2D, x: number, y: number, size = 0.08) => {
   if (drawItemSpritePng(context, "molotov", x, y, size)) {
     return
   }
@@ -344,11 +257,6 @@ export const drawMolotovSprite = (
   draw(context, molotovSprite, x, y, size)
 }
 
-export const drawFlameProjectileSprite = (
-  context: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  size = 0.07,
-) => {
+export const drawFlameProjectileSprite = (context: CanvasRenderingContext2D, x: number, y: number, size = 0.07) => {
   draw(context, flameProjectileSprite, x, y, size)
 }

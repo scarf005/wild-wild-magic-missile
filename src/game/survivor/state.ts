@@ -31,7 +31,7 @@ export interface SurvivorModeState {
 }
 
 const essenceCostForLevel = (level: number) => {
-  return Math.max(1, Math.round(BASE_LEVEL_COST * (LEVEL_COST_GROWTH ** Math.max(0, level - 1))))
+  return Math.max(1, Math.round(BASE_LEVEL_COST * LEVEL_COST_GROWTH ** Math.max(0, level - 1)))
 }
 
 export const createSurvivorModeState = (definition: SurvivorModeDefinition): SurvivorModeState => {

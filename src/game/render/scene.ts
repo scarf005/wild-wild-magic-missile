@@ -1,4 +1,10 @@
-import { drawFlameProjectileSprite, drawGrenadeSprite, drawItemPickupSprite, drawMolotovSprite, drawWeaponPickupSprite } from "./pixel-art.ts"
+import {
+  drawFlameProjectileSprite,
+  drawGrenadeSprite,
+  drawItemPickupSprite,
+  drawMolotovSprite,
+  drawWeaponPickupSprite,
+} from "./pixel-art.ts"
 import { renderFlightTrailInstances, renderFlowerInstances, renderObstacleFxInstances } from "./flower-instanced.ts"
 import { decideRenderFxCompositionPlan, recordRenderPathProfileFrame } from "./composition-plan.ts"
 import { buildObstacleGridCullRange } from "./obstacle-cull.ts"
@@ -234,7 +240,9 @@ const parseHexColor = (hex: string) => {
 }
 
 const toHex = (value: number) => {
-  return Math.round(clamp(value, 0, 255)).toString(16).padStart(2, "0")
+  return Math.round(clamp(value, 0, 255))
+    .toString(16)
+    .padStart(2, "0")
 }
 
 const tintHex = (hex: string, multiplier: number, lift = 0) => {
@@ -276,17 +284,12 @@ const buildGroundPatchCache = (world: WorldState) => {
       const centerX = cellX + GRASS_TILE_WORLD_SIZE * 0.5
       const centerY = cellY + GRASS_TILE_WORLD_SIZE * 0.5
       const terrain = terrainAt(world.terrainMap, centerX, centerY)
-      const terrainBias = terrain === "wild-grass"
-        ? 0.34
-        : terrain === "clover"
-        ? 0.14
-        : terrain === "grass"
-        ? -0.06
-        : -0.38
-      const patchField = (
-            Math.sin(cellX * 0.21 + cellY * 0.15 + 0.7) * 0.58 +
-            Math.sin(cellX * 0.07 - cellY * 0.13 + 1.8) * 0.42
-          ) * 0.5 + 0.5
+      const terrainBias =
+        terrain === "wild-grass" ? 0.34 : terrain === "clover" ? 0.14 : terrain === "grass" ? -0.06 : -0.38
+      const patchField =
+        (Math.sin(cellX * 0.21 + cellY * 0.15 + 0.7) * 0.58 + Math.sin(cellX * 0.07 - cellY * 0.13 + 1.8) * 0.42) *
+          0.5 +
+        0.5
       const grain = grassCellNoise(cellX, cellY, 0.31) * 0.16
       cells[gridY * size + gridX] = patchField + terrainBias + grain > 0.56 ? 1 : 0
     }
@@ -359,13 +362,7 @@ const buildGroundLayerCache = (world: WorldState) => {
       for (let gridX = 0; gridX < patchSize; gridX += 1) {
         const drawX = gridX * GROUND_LAYER_PIXELS_PER_TILE
         const drawY = gridY * GROUND_LAYER_PIXELS_PER_TILE
-        context.drawImage(
-          grassBaseTexture,
-          drawX,
-          drawY,
-          GROUND_LAYER_PIXELS_PER_TILE,
-          GROUND_LAYER_PIXELS_PER_TILE,
-        )
+        context.drawImage(grassBaseTexture, drawX, drawY, GROUND_LAYER_PIXELS_PER_TILE, GROUND_LAYER_PIXELS_PER_TILE)
       }
     }
   }
@@ -1064,15 +1061,13 @@ const renderMolotovZones = (context: CanvasRenderingContext2D, world: WorldState
       context.fill()
     }
 
-    context.fillStyle = zone.source === "flame"
-      ? `rgba(214, 108, 40, ${0.3 * alpha})`
-      : `rgba(244, 120, 46, ${0.24 * alpha})`
+    context.fillStyle =
+      zone.source === "flame" ? `rgba(214, 108, 40, ${0.3 * alpha})` : `rgba(244, 120, 46, ${0.24 * alpha})`
     context.beginPath()
     context.arc(zone.position.x, zone.position.y, zone.radius, 0, Math.PI * 2)
     context.fill()
-    context.strokeStyle = zone.source === "flame"
-      ? `rgba(255, 193, 132, ${0.55 * alpha})`
-      : `rgba(255, 176, 84, ${0.5 * alpha})`
+    context.strokeStyle =
+      zone.source === "flame" ? `rgba(255, 193, 132, ${0.55 * alpha})` : `rgba(255, 176, 84, ${0.5 * alpha})`
     context.lineWidth = 0.15
     context.beginPath()
     context.arc(zone.position.x, zone.position.y, Math.max(0.06, zone.radius - 0.2), 0, Math.PI * 2)
@@ -1261,7 +1256,9 @@ const renderProjectiles = (
       continue
     }
 
-    if (!isInsideFogCullBounds(projectile.position.x, projectile.position.y, fogCullBounds, projectile.radius * 3.2 + 0.7)) {
+    if (
+      !isInsideFogCullBounds(projectile.position.x, projectile.position.y, fogCullBounds, projectile.radius * 3.2 + 0.7)
+    ) {
       continue
     }
 
@@ -1306,9 +1303,8 @@ const renderProjectiles = (
       for (let index = 0; index < 6; index += 1) {
         const t = index / 5
         const alpha = projectile.kind === "flame" ? (1 - t) * 0.2 : (1 - t) * 0.22
-        context.fillStyle = projectile.kind === "flame"
-          ? `rgba(255, 177, 122, ${alpha})`
-          : `rgba(255, 230, 170, ${alpha})`
+        context.fillStyle =
+          projectile.kind === "flame" ? `rgba(255, 177, 122, ${alpha})` : `rgba(255, 230, 170, ${alpha})`
         context.beginPath()
         context.ellipse(
           -trailLength * (0.3 + t * 0.58),
@@ -1390,9 +1386,7 @@ const renderAimLasers = (context: CanvasRenderingContext2D, world: WorldState, f
     const baseRightY = startY - normalY * halfBaseWidth
     const alpha = unit.isPlayer ? 0.72 * pulse : 0.48 * pulse
 
-    context.fillStyle = unit.isPlayer
-      ? `rgba(255, 106, 106, ${alpha})`
-      : `rgba(255, 80, 80, ${alpha})`
+    context.fillStyle = unit.isPlayer ? `rgba(255, 106, 106, ${alpha})` : `rgba(255, 80, 80, ${alpha})`
     context.beginPath()
     context.moveTo(baseLeftX, baseLeftY)
     context.lineTo(baseRightX, baseRightY)
@@ -1415,8 +1409,8 @@ const renderUnitStatusRings = (
   const progress = isReloading
     ? clamp(1 - unit.reloadCooldown / unit.reloadCooldownMax, 0, 1)
     : Number.isFinite(unit.primaryAmmo) && Number.isFinite(unit.magazineSize) && unit.magazineSize > 0
-    ? clamp(unit.primaryAmmo / unit.magazineSize, 0, 1)
-    : 1
+      ? clamp(unit.primaryAmmo / unit.magazineSize, 0, 1)
+      : 1
   const radius = body + PRIMARY_RELOAD_RING_OFFSET_WORLD
 
   context.save()
@@ -1435,11 +1429,7 @@ const renderUnits = (context: CanvasRenderingContext2D, world: WorldState, fogCu
   for (const unit of world.units) {
     const isSurvivorSwarmEnemy = isSurvivorMode && !unit.isPlayer && unit.team === "swarm"
     const isSurvivorSpider = isSurvivorSwarmEnemy && unit.survivorArchetype === "giant_spider"
-    const bodyScale = isSurvivorSwarmEnemy
-      ? isSurvivorSpider
-        ? 1.2
-        : 0.82
-      : 1
+    const bodyScale = isSurvivorSwarmEnemy ? (isSurvivorSpider ? 1.2 : 0.82) : 1
     const drawX = unit.position.x - unit.aim.x * unit.recoil * 0.32
     const drawY = unit.position.y - unit.aim.y * unit.recoil * 0.32
     const body = unit.radius * 1.2 * bodyScale

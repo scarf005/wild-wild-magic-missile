@@ -112,13 +112,7 @@ export const throwSecondary = (world: WorldState, shooterId: string, deps: Throw
 export interface ThrowableUpdateDeps {
   explodeGrenade: (throwableIndex: number) => void
   igniteMolotov: (throwableIndex: number) => void
-  onTrailEnd?: (
-    x: number,
-    y: number,
-    velocityX: number,
-    velocityY: number,
-    mode: "grenade" | "molotov",
-  ) => void
+  onTrailEnd?: (x: number, y: number, velocityX: number, velocityY: number, mode: "grenade" | "molotov") => void
   onExplosion: () => void
   applyDamage: (
     targetId: string,
@@ -202,10 +196,10 @@ export const updateThrowables = (world: WorldState, dt: number, deps: ThrowableU
         const tangentVelocityX = throwable.velocity.x - normalVelocityX
         const tangentVelocityY = throwable.velocity.y - normalVelocityY
 
-        throwable.velocity.x = -normalVelocityX * GRENADE_RICOCHET_RESTITUTION +
-          tangentVelocityX * GRENADE_RICOCHET_TANGENT_FRICTION
-        throwable.velocity.y = -normalVelocityY * GRENADE_RICOCHET_RESTITUTION +
-          tangentVelocityY * GRENADE_RICOCHET_TANGENT_FRICTION
+        throwable.velocity.x =
+          -normalVelocityX * GRENADE_RICOCHET_RESTITUTION + tangentVelocityX * GRENADE_RICOCHET_TANGENT_FRICTION
+        throwable.velocity.y =
+          -normalVelocityY * GRENADE_RICOCHET_RESTITUTION + tangentVelocityY * GRENADE_RICOCHET_TANGENT_FRICTION
 
         const ricochetJitter = (Math.random() * 2 - 1) * GRENADE_RICOCHET_RANDOM_RADIANS
         const jitterCos = Math.cos(ricochetJitter)
@@ -245,7 +239,8 @@ export const updateThrowables = (world: WorldState, dt: number, deps: ThrowableU
             previousY,
             throwable.position.x,
             throwable.position.y,
-          ) <= fuseRadius * fuseRadius
+          ) <=
+          fuseRadius * fuseRadius
         ) {
           proximityFuseTriggered = true
           break
@@ -267,7 +262,7 @@ export const updateThrowables = (world: WorldState, dt: number, deps: ThrowableU
         const hitRadius = throwable.radius + unit.radius
         if (
           distSquared(unit.position.x, unit.position.y, throwable.position.x, throwable.position.y) <=
-            hitRadius * hitRadius
+          hitRadius * hitRadius
         ) {
           deps.applyDamage(
             unit.id,

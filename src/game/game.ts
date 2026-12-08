@@ -35,7 +35,15 @@ import {
 } from "./signals.ts"
 import { type InputAdapter, setupInputAdapter } from "./adapters/input.ts"
 import { renderScene } from "./render/scene.ts"
-import { ARENA_END_RADIUS, ARENA_START_RADIUS, clamp, distSquared, lerp, randomPointInArena, randomRange } from "./utils.ts"
+import {
+  ARENA_END_RADIUS,
+  ARENA_START_RADIUS,
+  clamp,
+  distSquared,
+  lerp,
+  randomPointInArena,
+  randomRange,
+} from "./utils.ts"
 import {
   BOT_BASE_SPEED,
   BOT_RADIUS,
@@ -120,14 +128,7 @@ const KILL_PETAL_COLORS = ["#8a1d16", "#b42b1f", "#6e110d", "#d4472f"]
 const FX_CULL_PADDING_WORLD = 2.25
 const FPS_SIGNAL_UPDATE_INTERVAL_SECONDS = 0.2
 const HUD_SYNC_INTERVAL_SECONDS = 0.1
-const TEAM_COLOR_RAMP = [
-  "#ff6f7b",
-  "#68a8ff",
-  "#84d8a4",
-  "#f0bd6a",
-  "#c9a5ff",
-  "#ff9dd2",
-]
+const TEAM_COLOR_RAMP = ["#ff6f7b", "#68a8ff", "#84d8a4", "#f0bd6a", "#c9a5ff", "#ff9dd2"]
 const SURVIVOR_MATCH_DURATION_SECONDS = 20 * 60
 const SURVIVOR_MIN_PLAYERS = 16
 const SURVIVOR_MAX_PLAYERS = 72
@@ -293,10 +294,8 @@ export class FlowerArenaGame {
   }
 
   private setupWorld() {
-    setupWorldUnits(
-      this.world,
-      (unitId, weaponId, ammo) =>
-        equipPrimary(unitId, this.world, weaponId, ammo, () => updatePlayerWeaponSignals(this.world)),
+    setupWorldUnits(this.world, (unitId, weaponId, ammo) =>
+      equipPrimary(unitId, this.world, weaponId, ammo, () => updatePlayerWeaponSignals(this.world)),
     )
   }
 
@@ -326,11 +325,7 @@ export class FlowerArenaGame {
     if (mode === "survivor") {
       const requestedPlayers = clamp(Math.round(ffaPlayerCountSignal.value), SURVIVOR_MIN_PLAYERS, SURVIVOR_MAX_PLAYERS)
       const targetBotCount = clamp(requestedPlayers - 1, 1, this.botPool.length)
-      const initialBotCount = clamp(
-        Math.min(targetBotCount, SURVIVOR_INITIAL_PLAYERS - 1),
-        1,
-        targetBotCount,
-      )
+      const initialBotCount = clamp(Math.min(targetBotCount, SURVIVOR_INITIAL_PLAYERS - 1), 1, targetBotCount)
       const activeBots = this.botPool.slice(0, initialBotCount)
 
       this.currentMode = mode
@@ -358,13 +353,14 @@ export class FlowerArenaGame {
       return
     }
 
-    const requestedPlayers = mode === "ffa"
-      ? clamp(Math.round(ffaPlayerCountSignal.value), 2, 8)
-      : mode === "tdm"
-      ? clamp(Math.round(tdmTeamSizeSignal.value), 2, 6) * 2
-      : mode === "duo"
-      ? clamp(Math.round(duoTeamCountSignal.value), 2, 6) * 2
-      : clamp(Math.round(squadTeamCountSignal.value), 2, 3) * 4
+    const requestedPlayers =
+      mode === "ffa"
+        ? clamp(Math.round(ffaPlayerCountSignal.value), 2, 8)
+        : mode === "tdm"
+          ? clamp(Math.round(tdmTeamSizeSignal.value), 2, 6) * 2
+          : mode === "duo"
+            ? clamp(Math.round(duoTeamCountSignal.value), 2, 6) * 2
+            : clamp(Math.round(squadTeamCountSignal.value), 2, 3) * 4
     const botCount = clamp(requestedPlayers - 1, 1, this.botPool.length)
     const totalPlayers = botCount + 1
     const activeBots = this.botPool.slice(0, botCount)
@@ -432,11 +428,14 @@ export class FlowerArenaGame {
 
       factions = teamIds.map((teamId, index) => ({
         id: teamId,
-        label: mode === "duo"
-          ? index === 0 ? t`Duo 1 (You)` : t`Duo ${index + 1}`
-          : index === 0
-          ? t`Squad 1 (You)`
-          : t`Squad ${index + 1}`,
+        label:
+          mode === "duo"
+            ? index === 0
+              ? t`Duo 1 (You)`
+              : t`Duo ${index + 1}`
+            : index === 0
+              ? t`Squad 1 (You)`
+              : t`Squad ${index + 1}`,
         color: TEAM_COLOR_RAMP[index % TEAM_COLOR_RAMP.length],
       }))
     }
@@ -465,8 +464,8 @@ export class FlowerArenaGame {
 
   private whiteLootBoxSpawnIntervalSeconds() {
     const progressToMaxFrequency = clamp(
-      (MATCH_DURATION_SECONDS - this.world.timeRemaining)
-        / Math.max(1, MATCH_DURATION_SECONDS - WHITE_LOOT_BOX_MAX_FREQUENCY_TIME_REMAINING_SECONDS),
+      (MATCH_DURATION_SECONDS - this.world.timeRemaining) /
+        Math.max(1, MATCH_DURATION_SECONDS - WHITE_LOOT_BOX_MAX_FREQUENCY_TIME_REMAINING_SECONDS),
       0,
       1,
     )
@@ -517,12 +516,16 @@ export class FlowerArenaGame {
   }
 
   private spawnGuaranteedCenterHighTierLoot() {
-    spawnPickupAt(this.world, { x: 0, y: 0 }, {
-      force: true,
-      randomLootablePrimary: () => "assault",
-      randomHighTierPrimary: () => this.randomHighTierPrimary(),
-      highTierChance: 1,
-    })
+    spawnPickupAt(
+      this.world,
+      { x: 0, y: 0 },
+      {
+        force: true,
+        randomLootablePrimary: () => "assault",
+        randomHighTierPrimary: () => this.randomHighTierPrimary(),
+        highTierChance: 1,
+      },
+    )
   }
 
   private localizePrimaryWeapon(weaponId: PrimaryWeaponId) {
@@ -653,28 +656,26 @@ export class FlowerArenaGame {
     return Math.random() > 0.5 ? "assault" : "shotgun"
   }
 
-  private spawnLootPickupAt(
-    x: number,
-    y: number,
-    force = false,
-    allowHighTier = false,
-    forceHighTier = false,
-  ) {
+  private spawnLootPickupAt(x: number, y: number, force = false, allowHighTier = false, forceHighTier = false) {
     const highTierChance = forceHighTier ? 1 : allowHighTier ? this.highTierLootBoxChance() : 0
 
-    spawnPickupAt(this.world, { x, y }, {
-      force,
-      randomLootablePrimary: () => {
-        const id = this.randomLootablePrimaryForMatch()
-        return id === "pistol" ? "assault" : id
+    spawnPickupAt(
+      this.world,
+      { x, y },
+      {
+        force,
+        randomLootablePrimary: () => {
+          const id = this.randomLootablePrimaryForMatch()
+          return id === "pistol" ? "assault" : id
+        },
+        randomHighTierPrimary: () => this.randomHighTierPrimary(),
+        highTierChance,
       },
-      randomHighTierPrimary: () => this.randomHighTierPrimary(),
-      highTierChance,
-    })
+    )
   }
 
   private survivorXpCostForLevel(level: number) {
-    return Math.max(1, Math.round(SURVIVOR_BASE_XP_TO_LEVEL * (SURVIVOR_XP_GROWTH ** Math.max(0, level - 1))))
+    return Math.max(1, Math.round(SURVIVOR_BASE_XP_TO_LEVEL * SURVIVOR_XP_GROWTH ** Math.max(0, level - 1)))
   }
 
   private resetSurvivorProgress() {
@@ -693,10 +694,14 @@ export class FlowerArenaGame {
 
   private spawnSurvivorXpDropAt(x: number, y: number, baseHp: number) {
     const value = Math.max(1, Math.round(baseHp * 0.08))
-    spawnXpPickupAt(this.world, { x, y }, {
-      force: true,
-      value,
-    })
+    spawnXpPickupAt(
+      this.world,
+      { x, y },
+      {
+        force: true,
+        value,
+      },
+    )
   }
 
   private isSurvivorLevelUpActive() {
@@ -789,9 +794,8 @@ export class FlowerArenaGame {
       const result = applyPerkToUnit(this.world.player, selection)
       if (result.applied) {
         const localizedPerk = this.localizePerk(selection)
-        statusMessageSignal.value = result.stacks > 1
-          ? t`Perk acquired ${localizedPerk} x${result.stacks}`
-          : t`Perk acquired ${localizedPerk}`
+        statusMessageSignal.value =
+          result.stacks > 1 ? t`Perk acquired ${localizedPerk} x${result.stacks}` : t`Perk acquired ${localizedPerk}`
       }
     }
 
@@ -829,17 +833,19 @@ export class FlowerArenaGame {
 
     bot.team = SURVIVOR_SWARM_TEAM
     bot.survivorArchetype = archetype
-    bot.maxHp = archetype === SURVIVOR_SPIDER_ARCHETYPE
-      ? clamp(Math.round(UNIT_BASE_HP * hpScale * 0.8), 12, 20)
-      : clamp(Math.round(UNIT_BASE_HP * hpScale * 0.5), 4, 8)
+    bot.maxHp =
+      archetype === SURVIVOR_SPIDER_ARCHETYPE
+        ? clamp(Math.round(UNIT_BASE_HP * hpScale * 0.8), 12, 20)
+        : clamp(Math.round(UNIT_BASE_HP * hpScale * 0.5), 4, 8)
     bot.hp = bot.maxHp
     bot.radius = archetype === SURVIVOR_SPIDER_ARCHETYPE ? BOT_RADIUS * 1.3 : BOT_RADIUS * 0.72
     bot.damageMultiplier = archetype === SURVIVOR_SPIDER_ARCHETYPE ? 1.2 : 0.88
     bot.fireRateMultiplier = archetype === SURVIVOR_SPIDER_ARCHETYPE ? 0.8 : 1.08
     bot.bulletSizeMultiplier = 1
-    bot.speed = archetype === SURVIVOR_SPIDER_ARCHETYPE
-      ? BOT_BASE_SPEED * clamp(speedScale * 0.65, 0.42, 0.72)
-      : BOT_BASE_SPEED * clamp(speedScale * 0.98, 0.9, 1.14)
+    bot.speed =
+      archetype === SURVIVOR_SPIDER_ARCHETYPE
+        ? BOT_BASE_SPEED * clamp(speedScale * 0.65, 0.42, 0.72)
+        : BOT_BASE_SPEED * clamp(speedScale * 0.98, 0.9, 1.14)
     bot.grenadeTimer = 1
     bot.reloadSpeedMultiplier = 1
     bot.damageTakenMultiplier = 1
@@ -908,7 +914,10 @@ export class FlowerArenaGame {
       }
 
       const hitRadius = bot.radius + this.world.player.radius
-      if (distSquared(bot.position.x, bot.position.y, this.world.player.position.x, this.world.player.position.y) <= hitRadius * hitRadius) {
+      if (
+        distSquared(bot.position.x, bot.position.y, this.world.player.position.x, this.world.player.position.y) <=
+        hitRadius * hitRadius
+      ) {
         attackers += bot.survivorArchetype === SURVIVOR_SPIDER_ARCHETYPE ? 1.8 : 1
       }
     }
@@ -1037,16 +1046,7 @@ export class FlowerArenaGame {
     const damage = 2.8 * Math.max(0.4, scale) + scorchBonus * 0.7
 
     this.spawnExplosion(x, y, radius)
-    this.applyRadialExplosionDamage(
-      x,
-      y,
-      radius,
-      damage,
-      sourceId,
-      sourceTeam,
-      true,
-      chainDepth,
-    )
+    this.applyRadialExplosionDamage(x, y, radius, damage, sourceId, sourceTeam, true, chainDepth)
     this.damageObstaclesAtExplosion(x, y, radius)
   }
 
@@ -1136,7 +1136,8 @@ export class FlowerArenaGame {
     this.world.running = true
     this.world.paused = false
     this.world.finished = false
-    this.world.timeRemaining = this.currentMode === "survivor" ? SURVIVOR_MATCH_DURATION_SECONDS : MATCH_DURATION_SECONDS
+    this.world.timeRemaining =
+      this.currentMode === "survivor" ? SURVIVOR_MATCH_DURATION_SECONDS : MATCH_DURATION_SECONDS
     this.world.arenaRadius = ARENA_START_RADIUS
     this.world.pickupTimer = LOOT_PICKUP_INTERVAL_SECONDS
     this.world.lootBoxTimer = this.whiteLootBoxSpawnIntervalSeconds()
@@ -1214,9 +1215,7 @@ export class FlowerArenaGame {
         bot.primarySlotIndex = 0
         bot.primarySlotSequence = 0
         this.equipPrimary(bot.id, "pistol", Number.POSITIVE_INFINITY)
-        bot.secondaryMode = Math.random() > 0.58
-          ? "molotov"
-          : "grenade"
+        bot.secondaryMode = Math.random() > 0.58 ? "molotov" : "grenade"
       }
     }
 
@@ -1320,9 +1319,10 @@ export class FlowerArenaGame {
       const seconds = survivedSeconds % 60
       const timeLabel = `${minutes}:${seconds.toString().padStart(2, "0")}`
 
-      statusMessageSignal.value = this.world.player.hp > 0
-        ? t`Survived ${timeLabel}. The swarm is ash.`
-        : t`Fallen at ${timeLabel}. The swarm consumed the run.`
+      statusMessageSignal.value =
+        this.world.player.hp > 0
+          ? t`Survived ${timeLabel}. The swarm is ash.`
+          : t`Fallen at ${timeLabel}. The swarm consumed the run.`
 
       setMatchResultSignal(
         { label: t`Arcanist`, color: "#ffd9b3" },
@@ -1370,9 +1370,10 @@ export class FlowerArenaGame {
       }))
 
     if (winner) {
-      const message = winner.id === this.playerCoverageId()
-        ? t`Time up. Your trail dominates the arena`
-        : t`Time up. ${winner.label} overwhelms the field`
+      const message =
+        winner.id === this.playerCoverageId()
+          ? t`Time up. Your trail dominates the arena`
+          : t`Time up. ${winner.label} overwhelms the field`
       statusMessageSignal.value = message
 
       const winnerPercent = standingsWithPercent.find((entry) => entry.id === winner.id)?.percent ?? 0
@@ -1508,7 +1509,10 @@ export class FlowerArenaGame {
         continue
       }
 
-      if (fogCullBounds && !this.isInsideFogCullBounds(debris.position.x, debris.position.y, fogCullBounds, debris.size + 0.35)) {
+      if (
+        fogCullBounds &&
+        !this.isInsideFogCullBounds(debris.position.x, debris.position.y, fogCullBounds, debris.size + 0.35)
+      ) {
         debris.active = false
         continue
       }
@@ -1538,14 +1542,8 @@ export class FlowerArenaGame {
       const angle = Math.random() * Math.PI * 2
       const speed = randomRange(4.2, 15.4)
       petal.active = true
-      petal.position.set(
-        x + randomRange(-0.18, 0.18),
-        y + randomRange(-0.18, 0.18),
-      )
-      petal.velocity.set(
-        Math.cos(angle) * speed,
-        Math.sin(angle) * speed,
-      )
+      petal.position.set(x + randomRange(-0.18, 0.18), y + randomRange(-0.18, 0.18))
+      petal.velocity.set(Math.cos(angle) * speed, Math.sin(angle) * speed)
       petal.rotation = randomRange(0, Math.PI * 2)
       petal.angularVelocity = randomRange(-8.8, 8.8)
       petal.size = randomRange(0.08, 0.2)
@@ -1562,7 +1560,10 @@ export class FlowerArenaGame {
         continue
       }
 
-      if (fogCullBounds && !this.isInsideFogCullBounds(petal.position.x, petal.position.y, fogCullBounds, petal.size + 0.65)) {
+      if (
+        fogCullBounds &&
+        !this.isInsideFogCullBounds(petal.position.x, petal.position.y, fogCullBounds, petal.size + 0.65)
+      ) {
         petal.active = false
         continue
       }
@@ -1617,7 +1618,10 @@ export class FlowerArenaGame {
         continue
       }
 
-      if (fogCullBounds && !this.isInsideFogCullBounds(casing.position.x, casing.position.y, fogCullBounds, casing.size + 0.3)) {
+      if (
+        fogCullBounds &&
+        !this.isInsideFogCullBounds(casing.position.x, casing.position.y, fogCullBounds, casing.size + 0.3)
+      ) {
         casing.active = false
         continue
       }
@@ -1686,7 +1690,14 @@ export class FlowerArenaGame {
       return
     }
 
-    if (!this.isInsideFogCullBounds(projectile.position.x, projectile.position.y, fogCullBounds, projectile.radius * 3.2 + 0.9)) {
+    if (
+      !this.isInsideFogCullBounds(
+        projectile.position.x,
+        projectile.position.y,
+        fogCullBounds,
+        projectile.radius * 3.2 + 0.9,
+      )
+    ) {
       projectile.trailX = projectile.position.x
       projectile.trailY = projectile.position.y
       projectile.trailReady = false
@@ -1717,11 +1728,7 @@ export class FlowerArenaGame {
       return
     }
 
-    const spacing = projectile.kind === "flame"
-      ? 0.1
-      : projectile.kind === "rocket"
-      ? 0.09
-      : 0.08
+    const spacing = projectile.kind === "flame" ? 0.1 : projectile.kind === "rocket" ? 0.09 : 0.08
     const sampleCount = Math.max(1, Math.ceil(distance / spacing))
     const speedFactor = clamp(speed / (projectile.kind === "flame" ? 24 : projectile.kind === "rocket" ? 18 : 44), 0, 2)
     let previousX = projectile.trailX
@@ -1812,7 +1819,9 @@ export class FlowerArenaGame {
       return
     }
 
-    if (!this.isInsideFogCullBounds(throwable.position.x, throwable.position.y, fogCullBounds, throwable.radius + 1.1)) {
+    if (
+      !this.isInsideFogCullBounds(throwable.position.x, throwable.position.y, fogCullBounds, throwable.radius + 1.1)
+    ) {
       throwable.trailX = throwable.position.x
       throwable.trailY = throwable.position.y
       throwable.trailReady = false
@@ -2025,7 +2034,15 @@ export class FlowerArenaGame {
         continue
       }
 
-      if (fogCullBounds && !this.isInsideFogCullBounds(trail.position.x, trail.position.y, fogCullBounds, trail.length + trail.width + 0.35)) {
+      if (
+        fogCullBounds &&
+        !this.isInsideFogCullBounds(
+          trail.position.x,
+          trail.position.y,
+          fogCullBounds,
+          trail.length + trail.width + 0.35,
+        )
+      ) {
         trail.active = false
         continue
       }
@@ -2081,9 +2098,7 @@ export class FlowerArenaGame {
 
       const distance = Math.sqrt(dsq)
       const falloff = 1 - clamp(distance / radius, 0, 1)
-      const resolvedDamage = useFalloff
-        ? Math.max(1, damage * (0.35 + falloff * 0.65))
-        : damage
+      const resolvedDamage = useFalloff ? Math.max(1, damage * (0.35 + falloff * 0.65)) : damage
 
       const hpBefore = unit.hp
 
@@ -2361,74 +2376,99 @@ export class FlowerArenaGame {
     const targetBefore = this.getUnit(targetId)
     const hpBefore = targetBefore?.hp ?? 0
 
-    applyDamage(this.world, targetId, amount, sourceId, sourceTeam, hitX, hitY, impactX, impactY, {
-      allocPopup: () => this.allocPopup(),
-      spawnFlowers: (ownerId, x, y, dirX, dirY, amountValue, sizeScale, isBurnt, options) => {
-        const scoreOwnerId = this.resolveScoreOwnerId(ownerId)
-        spawnFlowers(this.world, ownerId, scoreOwnerId, x, y, dirX, dirY, amountValue, sizeScale, {
-          allocFlower: () => this.allocFlower(),
-          playerId: this.playerCoverageId(),
-          botPalette: (id) => botPalette(id),
-          factionColor: (id) => this.world.factions.find((faction) => faction.id === id)?.color ?? null,
-          onCoverageUpdated: () => updateCoverageSignals(this.world),
-        }, isBurnt, options)
-      },
-      respawnUnit: (id) => {
-        if (this.currentMode === "survivor") {
-          if (id === this.world.player.id) {
-            this.finishMatch()
+    applyDamage(
+      this.world,
+      targetId,
+      amount,
+      sourceId,
+      sourceTeam,
+      hitX,
+      hitY,
+      impactX,
+      impactY,
+      {
+        allocPopup: () => this.allocPopup(),
+        spawnFlowers: (ownerId, x, y, dirX, dirY, amountValue, sizeScale, isBurnt, options) => {
+          const scoreOwnerId = this.resolveScoreOwnerId(ownerId)
+          spawnFlowers(
+            this.world,
+            ownerId,
+            scoreOwnerId,
+            x,
+            y,
+            dirX,
+            dirY,
+            amountValue,
+            sizeScale,
+            {
+              allocFlower: () => this.allocFlower(),
+              playerId: this.playerCoverageId(),
+              botPalette: (id) => botPalette(id),
+              factionColor: (id) => this.world.factions.find((faction) => faction.id === id)?.color ?? null,
+              onCoverageUpdated: () => updateCoverageSignals(this.world),
+            },
+            isBurnt,
+            options,
+          )
+        },
+        respawnUnit: (id) => {
+          if (this.currentMode === "survivor") {
+            if (id === this.world.player.id) {
+              this.finishMatch()
+              return
+            }
+
+            this.respawnUnit(id)
+            return
+          }
+          this.respawnUnit(id)
+        },
+        onKillPetalBurst: (x, y) => this.spawnKillPetalBurst(x, y),
+        onUnitKilled: (target, isSuicide, killer) => {
+          const statusBeforeDeath = this.survivorStatusEngine.snapshot(target.id)
+          if (isSuicide || !killer) {
+            this.survivorStatusEngine.clearUnit(target.id)
             return
           }
 
-          this.respawnUnit(id)
-          return
-        }
-        this.respawnUnit(id)
-      },
-      onKillPetalBurst: (x, y) => this.spawnKillPetalBurst(x, y),
-      onUnitKilled: (target, isSuicide, killer) => {
-        const statusBeforeDeath = this.survivorStatusEngine.snapshot(target.id)
-        if (isSuicide || !killer) {
+          killer.matchKills += 1
+          this.enqueueSurvivorCombatHook({
+            type: "onKill",
+            sourceId: killer.id,
+            sourceTeam: killer.team,
+            targetId: target.id,
+            targetWasBurning: statusBeforeDeath.burningStacks > 0,
+            x: target.position.x,
+            y: target.position.y,
+            chainDepth: 0,
+          })
+
           this.survivorStatusEngine.clearUnit(target.id)
-          return
-        }
-
-        killer.matchKills += 1
-        this.enqueueSurvivorCombatHook({
-          type: "onKill",
-          sourceId: killer.id,
-          sourceTeam: killer.team,
-          targetId: target.id,
-          targetWasBurning: statusBeforeDeath.burningStacks > 0,
-          x: target.position.x,
-          y: target.position.y,
-          chainDepth: 0,
-        })
-
-        this.survivorStatusEngine.clearUnit(target.id)
-        if (this.currentMode === "survivor") {
-          if (!target.isPlayer && killer.isPlayer) {
-            this.spawnSurvivorXpDropAt(target.position.x, target.position.y, target.maxHp)
+          if (this.currentMode === "survivor") {
+            if (!target.isPlayer && killer.isPlayer) {
+              this.spawnSurvivorXpDropAt(target.position.x, target.position.y, target.maxHp)
+            }
+            return
           }
-          return
-        }
 
-        this.spawnLootPickupAt(target.position.x, target.position.y, true)
+          this.spawnLootPickupAt(target.position.x, target.position.y, true)
+        },
+        onSfxHit: (targetIsPlayer) => this.sfx.characterDamage(targetIsPlayer),
+        onSfxDeath: () => this.sfx.die(),
+        onSfxPlayerDeath: () => this.sfx.playerDeath(),
+        onSfxPlayerKill: () => this.sfx.playerKill(),
+        onPlayerHit: (targetId, damage) => {
+          this.world.playerBulletsHit += 1
+          this.world.playerDamageDealt += damage
+        },
+        onPlayerKill: () => {
+          this.world.playerKills += 1
+        },
+        onPlayerHpChanged: () => updatePlayerHpSignal(this.world),
+        isInfiniteHpEnabled: () => debugInfiniteHpSignal.value,
       },
-      onSfxHit: (targetIsPlayer) => this.sfx.characterDamage(targetIsPlayer),
-      onSfxDeath: () => this.sfx.die(),
-      onSfxPlayerDeath: () => this.sfx.playerDeath(),
-      onSfxPlayerKill: () => this.sfx.playerKill(),
-      onPlayerHit: (targetId, damage) => {
-        this.world.playerBulletsHit += 1
-        this.world.playerDamageDealt += damage
-      },
-      onPlayerKill: () => {
-        this.world.playerKills += 1
-      },
-      onPlayerHpChanged: () => updatePlayerHpSignal(this.world),
-      isInfiniteHpEnabled: () => debugInfiniteHpSignal.value,
-    }, damageSource)
+      damageSource,
+    )
 
     const targetAfter = this.getUnit(targetId)
     const hpAfter = targetAfter?.hp ?? hpBefore
@@ -2445,7 +2485,8 @@ export class FlowerArenaGame {
         chainDepth: 0,
       })
 
-      const canIgnite = this.currentMode === "survivor" &&
+      const canIgnite =
+        this.currentMode === "survivor" &&
         damageSource !== "arena" &&
         sourceId === this.world.player.id &&
         targetAfter &&
@@ -2535,11 +2576,13 @@ export class FlowerArenaGame {
       this.finishMatch()
     }
 
-    const activeMatchDuration = this.currentMode === "survivor" ? SURVIVOR_MATCH_DURATION_SECONDS : MATCH_DURATION_SECONDS
+    const activeMatchDuration =
+      this.currentMode === "survivor" ? SURVIVOR_MATCH_DURATION_SECONDS : MATCH_DURATION_SECONDS
     const shrinkProgress = 1 - this.world.timeRemaining / activeMatchDuration
-    this.world.arenaRadius = this.currentMode === "survivor"
-      ? ARENA_START_RADIUS
-      : lerp(ARENA_START_RADIUS, ARENA_END_RADIUS, clamp(shrinkProgress, 0, 1))
+    this.world.arenaRadius =
+      this.currentMode === "survivor"
+        ? ARENA_START_RADIUS
+        : lerp(ARENA_START_RADIUS, ARENA_END_RADIUS, clamp(shrinkProgress, 0, 1))
 
     if (this.currentMode === "survivor") {
       this.updateSurvivorSwarmPressure(gameplayDt)
@@ -2563,9 +2606,8 @@ export class FlowerArenaGame {
           onPlayerPerkPickup: (perkId, stacks) => {
             this.sfx.itemAcquire()
             const localizedPerk = this.localizePerk(perkId)
-            statusMessageSignal.value = stacks > 1
-              ? t`Perk acquired ${localizedPerk} x${stacks}`
-              : t`Perk acquired ${localizedPerk}`
+            statusMessageSignal.value =
+              stacks > 1 ? t`Perk acquired ${localizedPerk} x${stacks}` : t`Perk acquired ${localizedPerk}`
           },
           onPlayerXpPickup: (value) => {
             this.sfx.itemAcquire()
@@ -2688,7 +2730,8 @@ export class FlowerArenaGame {
               onSfxHit: () => this.sfx.hit(),
               onSfxBreak: () => this.sfx.obstacleBreak(),
               onObstacleDestroyed: (dropX, dropY, material) => this.spawnObstacleDebris(dropX, dropY, material),
-              onBoxDestroyed: (dropX, dropY, highTier) => this.spawnLootPickupAt(dropX, dropY, true, highTier, highTier),
+              onBoxDestroyed: (dropX, dropY, highTier) =>
+                this.spawnLootPickupAt(dropX, dropY, true, highTier, highTier),
             })
           },
           spawnExplosion: (x, y, radius) => this.spawnExplosion(x, y, radius),

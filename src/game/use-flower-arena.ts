@@ -3,10 +3,7 @@ import { useEffect } from "preact/hooks"
 
 import { createGameRuntime, type RuntimeModeId } from "./runtime.ts"
 
-export const useFlowerArena = (
-  canvasRef: RefObject<HTMLCanvasElement>,
-  mode: RuntimeModeId = "arena",
-) => {
+export const useFlowerArena = (canvasRef: RefObject<HTMLCanvasElement>, mode: RuntimeModeId = "arena") => {
   useEffect(() => {
     if (!canvasRef.current) {
       return

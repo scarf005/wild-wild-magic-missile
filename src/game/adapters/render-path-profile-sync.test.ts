@@ -1,6 +1,5 @@
-/// <reference lib="deno.ns" />
-
-import { assertAlmostEquals, assertEquals, assertNotStrictEquals } from "jsr:@std/assert"
+import { assertAlmostEquals, assertEquals, assertNotStrictEquals } from "@std/assert"
+import { test } from "vite-plus/test"
 
 import {
   cloneRenderPathProfileSnapshot,
@@ -22,21 +21,21 @@ const createSnapshot = (overrides: Partial<RenderPathProfileSnapshot> = {}): Ren
   }
 }
 
-Deno.test("sameRenderPathProfileSnapshot returns true when all fields match", () => {
+test("sameRenderPathProfileSnapshot returns true when all fields match", () => {
   const left = createSnapshot()
   const right = createSnapshot()
 
   assertEquals(sameRenderPathProfileSnapshot(left, right), true)
 })
 
-Deno.test("sameRenderPathProfileSnapshot returns false when one field differs", () => {
+test("sameRenderPathProfileSnapshot returns false when one field differs", () => {
   const left = createSnapshot()
   const right = createSnapshot({ trailWebGlFrames: left.trailWebGlFrames + 1 })
 
   assertEquals(sameRenderPathProfileSnapshot(left, right), false)
 })
 
-Deno.test("cloneRenderPathProfileSnapshot returns a copied object with identical values", () => {
+test("cloneRenderPathProfileSnapshot returns a copied object with identical values", () => {
   const source = createSnapshot()
   const clone = cloneRenderPathProfileSnapshot(source)
 
@@ -44,17 +43,29 @@ Deno.test("cloneRenderPathProfileSnapshot returns a copied object with identical
   assertNotStrictEquals(clone, source)
 })
 
-Deno.test("computeRenderPathWindowRateSnapshot reports windowed merged/split and pickup ratios", () => {
+test("computeRenderPathWindowRateSnapshot reports windowed merged/split and pickup ratios", () => {
   const history: RenderPathProfileSnapshot[] = []
 
   computeRenderPathWindowRateSnapshot(
     history,
-    createSnapshot({ frames: 100, pickupVisibleFrames: 60, pickupHiddenFrames: 40, mergedCompositeFrames: 40, splitCompositeFrames: 20 }),
+    createSnapshot({
+      frames: 100,
+      pickupVisibleFrames: 60,
+      pickupHiddenFrames: 40,
+      mergedCompositeFrames: 40,
+      splitCompositeFrames: 20,
+    }),
   )
 
   const rates = computeRenderPathWindowRateSnapshot(
     history,
-    createSnapshot({ frames: 130, pickupVisibleFrames: 80, pickupHiddenFrames: 50, mergedCompositeFrames: 55, splitCompositeFrames: 30 }),
+    createSnapshot({
+      frames: 130,
+      pickupVisibleFrames: 80,
+      pickupHiddenFrames: 50,
+      mergedCompositeFrames: 55,
+      splitCompositeFrames: 30,
+    }),
   )
 
   assertEquals(rates.sampleFrames, 30)
@@ -64,7 +75,7 @@ Deno.test("computeRenderPathWindowRateSnapshot reports windowed merged/split and
   assertAlmostEquals(rates.pickupHiddenPercent, 33.333, 0.01)
 })
 
-Deno.test("computeRenderPathWindowRateSnapshot resets history when frame counter rewinds", () => {
+test("computeRenderPathWindowRateSnapshot resets history when frame counter rewinds", () => {
   const history: RenderPathProfileSnapshot[] = []
 
   computeRenderPathWindowRateSnapshot(history, createSnapshot({ frames: 80 }))

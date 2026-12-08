@@ -16,14 +16,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: denoland/setup-deno@v2
+      - name: Set up Vite+
+        uses: voidzero-dev/setup-vp@v1.22.0
         with:
+          node-version: "24"
           cache: true
-          deno-version: v2.x
+      - name: Check source files
+        run: vp check
       - name: Build locale catalogs
-        run: deno task i18n:extract
+        run: pnpm i18n:extract
       - name: Build site
-        run: deno task build -- --base "/${{ github.event.repository.name }}/"
+        run: vp build --base "/${{ github.event.repository.name }}/"
       - name: Setup Pages
         uses: actions/configure-pages@v4
       - name: Upload Pages artifact

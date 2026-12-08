@@ -109,11 +109,13 @@ const hasUsableAmmo = (slot: PrimaryWeaponSlot) => {
 }
 
 const isDepletedSlot = (slot: PrimaryWeaponSlot) => {
-  return slot.weaponId !== "pistol" &&
+  return (
+    slot.weaponId !== "pistol" &&
     Number.isFinite(slot.primaryAmmo) &&
     slot.primaryAmmo <= 0 &&
     Number.isFinite(slot.reserveAmmo) &&
     slot.reserveAmmo <= 0
+  )
 }
 
 const pruneDepletedPrimarySlots = (unit: Unit) => {
@@ -483,20 +485,20 @@ const emitPrimaryShot = (
     projectile.damage = weapon.damage * shooter.damageMultiplier
     projectile.maxRange = weapon.range
     projectile.traveled = 0
-    projectile.ttl = Math.max(0.3, weapon.range / Math.max(1, weapon.speed) * 1.6)
-    projectile.glow = projectileKind === "flame"
-      ? randomRange(0.5, 0.95)
-      : projectileKind === "rocket"
-      ? randomRange(0.85, 1.2)
-      : randomRange(0.4, 0.9)
+    projectile.ttl = Math.max(0.3, (weapon.range / Math.max(1, weapon.speed)) * 1.6)
+    projectile.glow =
+      projectileKind === "flame"
+        ? randomRange(0.5, 0.95)
+        : projectileKind === "rocket"
+          ? randomRange(0.85, 1.2)
+          : randomRange(0.4, 0.9)
     projectile.trailCooldown = 0
     projectile.trailX = projectile.position.x
     projectile.trailY = projectile.position.y
     projectile.trailReady = false
     projectile.ricochets = 0
-    projectile.ballisticRicochetRemaining = shooter.shotgunRicochet && (weapon.id === "shotgun" || weapon.id === "auto-shotgun")
-      ? 5
-      : 0
+    projectile.ballisticRicochetRemaining =
+      shooter.shotgunRicochet && (weapon.id === "shotgun" || weapon.id === "auto-shotgun") ? 5 : 0
     projectile.contactFuse = shooter.proximityGrenades && projectileKind === "grenade"
     projectile.explosiveRadiusMultiplier = shooter.explosiveRadiusMultiplier
   }
@@ -764,23 +766,23 @@ export const applyDamage = (
   const impactLengthSafe = impactLength || 1
   const hitSpeed = impactLength
   const isPlayerSource = sourceId === world.player.id || sourceId === world.player.team || sourceUnit?.isPlayer === true
-  const sourceByNearestTeam = sourceUnit?.id ??
+  const sourceByNearestTeam =
+    sourceUnit?.id ??
     (!isBoundarySource && resolvedSourceTeam
       ? nearestUnitIdByTeam(world, resolvedSourceTeam, hitX, hitY, target.id)
       : "")
   let normalizedSourceId = isPlayerSource ? world.player.id : sourceByNearestTeam || sourceId
 
   const sourceIdIsUnit = sourceId.length > 0 ? world.unitById.has(sourceId) : false
-  const normalizedSourceIdIsUnit = normalizedSourceId.length > 0
-    ? world.unitById.has(normalizedSourceId)
-    : false
+  const normalizedSourceIdIsUnit = normalizedSourceId.length > 0 ? world.unitById.has(normalizedSourceId) : false
 
   if (!isPlayerSource && !isBoundarySource && !sourceIdIsUnit && !normalizedSourceIdIsUnit) {
-    const fallbackId = resolvedSourceTeam === world.player.team
-      ? world.player.hp > 0
-        ? world.player.id
-        : ""
-      : world.units.find((unit) => unit.team === resolvedSourceTeam && !unit.isPlayer && unit.hp > 0)?.id
+    const fallbackId =
+      resolvedSourceTeam === world.player.team
+        ? world.player.hp > 0
+          ? world.player.id
+          : ""
+        : world.units.find((unit) => unit.team === resolvedSourceTeam && !unit.isPlayer && unit.hp > 0)?.id
 
     if (fallbackId) {
       normalizedSourceId = fallbackId
@@ -792,12 +794,10 @@ export const applyDamage = (
   const isKilled = target.hp <= 0
   const staggeredBloom = isPlayerSource && target.id !== world.player.id && damageSource === "projectile"
 
-  const killer: Unit | null = !isSelfHarm && !isBoundarySource
-    ? sourceUnit ?? world.unitById.get(normalizedSourceId) ?? null
-    : null
+  const killer: Unit | null =
+    !isSelfHarm && !isBoundarySource ? (sourceUnit ?? world.unitById.get(normalizedSourceId) ?? null) : null
 
   if (isKilled) {
-
     const deathBurst = randomFlowerBurst(damage, hitSpeed)
     let deathDirX = impactX
     let deathDirY = impactY

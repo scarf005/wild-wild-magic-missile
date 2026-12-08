@@ -1,12 +1,11 @@
-/// <reference lib="deno.ns" />
-
-import { assertEquals } from "jsr:@std/assert"
+import { assertEquals } from "@std/assert"
+import { test } from "vite-plus/test"
 
 import { updatePickups } from "./pickups.ts"
 import { createWorldState } from "../world/state.ts"
 import { obstacleGridIndex } from "../world/obstacle-grid.ts"
 
-Deno.test("updatePickups stops moving pickup when obstacle collision occurs", () => {
+test("updatePickups stops moving pickup when obstacle collision occurs", () => {
   const world = createWorldState()
   const pickup = world.pickups[0]
 

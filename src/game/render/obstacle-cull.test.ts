@@ -1,10 +1,9 @@
-/// <reference lib="deno.ns" />
-
-import { assert, assertEquals } from "jsr:@std/assert"
+import { assert, assertEquals } from "@std/assert"
+import { test } from "vite-plus/test"
 
 import { buildObstacleGridCullRange } from "./obstacle-cull.ts"
 
-Deno.test("buildObstacleGridCullRange keeps bounds within grid limits", () => {
+test("buildObstacleGridCullRange keeps bounds within grid limits", () => {
   const range = buildObstacleGridCullRange(112, 0, 0)
 
   assert(range.minX >= 0)
@@ -15,7 +14,7 @@ Deno.test("buildObstacleGridCullRange keeps bounds within grid limits", () => {
   assert(range.minY <= range.maxY)
 })
 
-Deno.test("buildObstacleGridCullRange can return empty ranges when camera is far outside map", () => {
+test("buildObstacleGridCullRange can return empty ranges when camera is far outside map", () => {
   const range = buildObstacleGridCullRange(112, 2000, 2000)
 
   assert(range.minX > range.maxX)
@@ -24,7 +23,7 @@ Deno.test("buildObstacleGridCullRange can return empty ranges when camera is far
   assertEquals(range.maxY, 111)
 })
 
-Deno.test("buildObstacleGridCullRange expands coverage as padding increases", () => {
+test("buildObstacleGridCullRange expands coverage as padding increases", () => {
   const base = buildObstacleGridCullRange(512, 0, 0, 0)
   const expanded = buildObstacleGridCullRange(512, 0, 0, 2)
 

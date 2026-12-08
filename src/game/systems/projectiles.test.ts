@@ -1,11 +1,10 @@
-/// <reference lib="deno.ns" />
-
-import { assertEquals } from "jsr:@std/assert"
+import { assertEquals } from "@std/assert"
+import { test } from "vite-plus/test"
 
 import { updateProjectiles } from "./projectiles.ts"
 import { createWorldState } from "../world/state.ts"
 
-Deno.test("updateProjectiles applies damage when a ballistic projectile intersects an enemy", () => {
+test("updateProjectiles applies damage when a ballistic projectile intersects an enemy", () => {
   const world = createWorldState()
   const player = world.player
   const enemy = world.bots[0]
@@ -44,7 +43,7 @@ Deno.test("updateProjectiles applies damage when a ballistic projectile intersec
   assertEquals(projectile.active, false)
 })
 
-Deno.test("updateProjectiles keeps projectile active when no enemy is near its path", () => {
+test("updateProjectiles keeps projectile active when no enemy is near its path", () => {
   const world = createWorldState()
   const player = world.player
   const enemy = world.bots[0]
@@ -80,7 +79,7 @@ Deno.test("updateProjectiles keeps projectile active when no enemy is near its p
   assertEquals(projectile.active, true)
 })
 
-Deno.test("updateProjectiles triggers rocket proximity fuse for nearby enemies", () => {
+test("updateProjectiles triggers rocket proximity fuse for nearby enemies", () => {
   const world = createWorldState()
   const player = world.player
   const enemy = world.bots[0]
@@ -116,7 +115,7 @@ Deno.test("updateProjectiles triggers rocket proximity fuse for nearby enemies",
   assertEquals(projectile.active, false)
 })
 
-Deno.test("updateProjectiles triggers grenade contact fuse when path crosses enemy", () => {
+test("updateProjectiles triggers grenade contact fuse when path crosses enemy", () => {
   const world = createWorldState()
   const player = world.player
   const enemy = world.bots[0]
@@ -153,7 +152,7 @@ Deno.test("updateProjectiles triggers grenade contact fuse when path crosses ene
   assertEquals(projectile.active, false)
 })
 
-Deno.test("updateProjectiles deactivates slow grenade after ricochet", () => {
+test("updateProjectiles deactivates slow grenade after ricochet", () => {
   const world = createWorldState()
   const player = world.player
   const projectile = world.projectiles[0]
@@ -193,7 +192,7 @@ Deno.test("updateProjectiles deactivates slow grenade after ricochet", () => {
   assertEquals(projectile.active, false)
 })
 
-Deno.test("updateProjectiles broadphase handles dense unit clusters and still hits intended enemy", () => {
+test("updateProjectiles broadphase handles dense unit clusters and still hits intended enemy", () => {
   const world = createWorldState()
   const player = world.player
   const bots = world.bots.slice(0, 7)

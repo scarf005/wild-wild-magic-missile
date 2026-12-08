@@ -1,12 +1,11 @@
-/// <reference lib="deno.ns" />
-
-import { assertEquals } from "jsr:@std/assert"
+import { assertEquals } from "@std/assert"
+import { test } from "vite-plus/test"
 
 import { BURNED_FACTION_ID, BURNED_FLOWER_ACCENT, BURNED_FLOWER_COLOR } from "../factions.ts"
 import { updateMolotovZones } from "./molotov.ts"
 import { createWorldState } from "../world/state.ts"
 
-Deno.test("updateMolotovZones scorches flowers and updates score buckets", () => {
+test("updateMolotovZones scorches flowers and updates score buckets", () => {
   const world = createWorldState()
   world.units = []
 
@@ -57,7 +56,7 @@ Deno.test("updateMolotovZones scorches flowers and updates score buckets", () =>
   assertEquals(world.flowerDirtyCount, 1)
 })
 
-Deno.test("updateMolotovZones skips non-owner teammates for damage ticks", () => {
+test("updateMolotovZones skips non-owner teammates for damage ticks", () => {
   const world = createWorldState()
   const owner = world.bots[0]
   const teammate = world.bots[1]

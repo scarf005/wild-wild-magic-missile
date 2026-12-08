@@ -1,11 +1,10 @@
-/// <reference lib="deno.ns" />
-
-import { assertEquals } from "jsr:@std/assert"
+import { assertEquals } from "@std/assert"
+import { test } from "vite-plus/test"
 
 import { spawnFlowers } from "./flowers.ts"
 import { createWorldState } from "../world/state.ts"
 
-Deno.test("spawnFlowers updates coverage and dirty queue for player-owned flowers", () => {
+test("spawnFlowers updates coverage and dirty queue for player-owned flowers", () => {
   const world = createWorldState()
   let flowerCursor = 0
   let coverageUpdates = 0
@@ -44,7 +43,7 @@ Deno.test("spawnFlowers updates coverage and dirty queue for player-owned flower
   assertEquals(coverageUpdates, 1)
 })
 
-Deno.test("spawnFlowers does not increment playerFlowerTotal for non-player owner", () => {
+test("spawnFlowers does not increment playerFlowerTotal for non-player owner", () => {
   const world = createWorldState()
   let flowerCursor = 0
   const owner = world.bots[0]

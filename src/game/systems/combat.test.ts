@@ -1,12 +1,11 @@
-/// <reference lib="deno.ns" />
-
-import { assertEquals } from "jsr:@std/assert"
+import { assertEquals } from "@std/assert"
+import { test } from "vite-plus/test"
 
 import { BURNED_FACTION_ID } from "../factions.ts"
 import { applyDamage } from "./combat.ts"
 import { createWorldState } from "../world/state.ts"
 
-Deno.test("applyDamage keeps vectors finite for zero impact direction", () => {
+test("applyDamage keeps vectors finite for zero impact direction", () => {
   const world = createWorldState()
   const attacker = world.player
   const target = world.bots[0]
@@ -44,7 +43,7 @@ Deno.test("applyDamage keeps vectors finite for zero impact direction", () => {
   assertEquals(Number.isFinite(world.cameraKick.y), true)
 })
 
-Deno.test("applyDamage honors injected infinite hp toggle for player targets", () => {
+test("applyDamage honors injected infinite hp toggle for player targets", () => {
   const world = createWorldState()
   const attacker = world.bots[0]
   const player = world.player
@@ -80,7 +79,7 @@ Deno.test("applyDamage honors injected infinite hp toggle for player targets", (
   assertEquals(player.hp, player.maxHp)
 })
 
-Deno.test("applyDamage ignores friendly fire from non-self sources", () => {
+test("applyDamage ignores friendly fire from non-self sources", () => {
   const world = createWorldState()
   const attacker = world.bots[0]
   const target = world.bots[1]
@@ -119,7 +118,7 @@ Deno.test("applyDamage ignores friendly fire from non-self sources", () => {
   assertEquals(target.hp, hpBefore)
 })
 
-Deno.test("applyDamage heals killer on lethal hit and triggers respawn", () => {
+test("applyDamage heals killer on lethal hit and triggers respawn", () => {
   const world = createWorldState()
   const attacker = world.player
   const target = world.bots[0]
@@ -161,7 +160,7 @@ Deno.test("applyDamage heals killer on lethal hit and triggers respawn", () => {
   assertEquals(respawnedId, target.id)
 })
 
-Deno.test("applyDamage resolves non-unit source fallback to nearest teammate for attribution", () => {
+test("applyDamage resolves non-unit source fallback to nearest teammate for attribution", () => {
   const world = createWorldState()
   const attacker = world.player
   const target = world.bots[0]
@@ -200,7 +199,7 @@ Deno.test("applyDamage resolves non-unit source fallback to nearest teammate for
   assertEquals(flowerOwnerId, attacker.id)
 })
 
-Deno.test("applyDamage uses burned attribution for arena boundary damage", () => {
+test("applyDamage uses burned attribution for arena boundary damage", () => {
   const world = createWorldState()
   const target = world.player
 
@@ -237,7 +236,7 @@ Deno.test("applyDamage uses burned attribution for arena boundary damage", () =>
   assertEquals(burntFlag, true)
 })
 
-Deno.test("applyDamage skips dead-team fallback attribution for non-unit sources", () => {
+test("applyDamage skips dead-team fallback attribution for non-unit sources", () => {
   const world = createWorldState()
   const target = world.player
   const deadFallback = world.bots[0]

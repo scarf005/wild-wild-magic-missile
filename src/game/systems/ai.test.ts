@@ -1,11 +1,10 @@
-/// <reference lib="deno.ns" />
-
-import { assert, assertEquals } from "jsr:@std/assert"
+import { assert, assertEquals } from "@std/assert"
+import { test } from "vite-plus/test"
 
 import { updateAI } from "./ai.ts"
 import { createWorldState } from "../world/state.ts"
 
-Deno.test("updateAI calls nowMs once per frame update", () => {
+test("updateAI calls nowMs once per frame update", () => {
   const world = createWorldState()
   const firstBot = world.bots[0]
   const secondBot = world.bots[1]
@@ -33,7 +32,7 @@ Deno.test("updateAI calls nowMs once per frame update", () => {
   assertEquals(nowMsCallCount, 1)
 })
 
-Deno.test("updateAI enters aggro and can fire when aligned", () => {
+test("updateAI enters aggro and can fire when aligned", () => {
   const world = createWorldState()
   const bot = world.bots[0]
 
@@ -66,7 +65,7 @@ Deno.test("updateAI enters aggro and can fire when aligned", () => {
   assert(firedBy.includes(bot.id))
 })
 
-Deno.test("updateAI enters flee when bot hp is low", () => {
+test("updateAI enters flee when bot hp is low", () => {
   const world = createWorldState()
   const bot = world.bots[0]
 

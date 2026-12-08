@@ -1,21 +1,28 @@
-# Vite + Deno + Preact + TypeScript
+# Vite+ + Preact + TypeScript
 
 ## Running
 
-You need to have Deno v2.0.0 or later installed to run this repo.
+You need Node.js and pnpm installed to run this repo.
 
-Start a dev server:
+Install dependencies and start a dev server:
 
 ```
-$ deno task dev
+$ pnpm install
+$ pnpm dev
 ```
 
 ## Deploy
 
+Update locale catalogs:
+
+```
+$ pnpm i18n:extract
+```
+
 Build production assets:
 
 ```
-$ deno task build
+$ pnpm build
 ```
 
 ## Credits

@@ -273,12 +273,14 @@ export const resetHudSignals = (world: WorldState, canvas: HTMLCanvasElement) =>
   primaryWeaponSignal.value = localizeWeapon(world.player.primaryWeapon)
   primaryWeaponIconSignal.value = PRIMARY_WEAPONS[world.player.primaryWeapon].icon
   primaryAmmoSignal.value = "∞"
-  primaryWeaponSlotsSignal.value = [{
-    label: t`Pistol`,
-    icon: "pistol",
-    ammo: "∞",
-    selected: true,
-  }]
+  primaryWeaponSlotsSignal.value = [
+    {
+      label: t`Pistol`,
+      icon: "pistol",
+      ammo: "∞",
+      selected: true,
+    },
+  ]
   secondaryModeSignal.value = "grenade"
   secondaryWeaponCooldownSignal.value = t`RMB to throw`
   hpSignal.value = { hp: world.player.hp, maxHp: world.player.maxHp }
@@ -329,15 +331,18 @@ export const updatePlayerWeaponSignals = (world: WorldState) => {
   }
 
   const activeSlotIndex = Math.max(0, Math.min(world.player.primarySlotIndex, world.player.primarySlots.length - 1))
-  const slots = world.player.primarySlots.length > 0
-    ? world.player.primarySlots
-    : [{
-      weaponId: world.player.primaryWeapon,
-      primaryAmmo: world.player.primaryAmmo,
-      reserveAmmo: world.player.reserveAmmo,
-      magazineSize: world.player.magazineSize,
-      acquiredAt: 0,
-    }]
+  const slots =
+    world.player.primarySlots.length > 0
+      ? world.player.primarySlots
+      : [
+          {
+            weaponId: world.player.primaryWeapon,
+            primaryAmmo: world.player.primaryAmmo,
+            reserveAmmo: world.player.reserveAmmo,
+            magazineSize: world.player.magazineSize,
+            acquiredAt: 0,
+          },
+        ]
 
   const nextSlots = slots.slice(0, 2).map((slot, index) => ({
     label: localizeWeapon(slot.weaponId),

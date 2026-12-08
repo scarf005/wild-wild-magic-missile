@@ -135,10 +135,7 @@ export const getMagicSchool = (schools: MagicSchoolDefinition[], schoolId: Magic
   }
 }
 
-export const getPerkCardBorderColor = (
-  schools: MagicSchoolDefinition[],
-  schoolId: MagicSchoolId,
-) => {
+export const getPerkCardBorderColor = (schools: MagicSchoolDefinition[], schoolId: MagicSchoolId) => {
   return getMagicSchool(schools, schoolId).borderColor
 }
 
@@ -157,11 +154,7 @@ export const buildPerkCardView = (
   }
 }
 
-const pushIfBlank = (
-  errors: SurvivorDefinitionValidationError[],
-  path: string,
-  value: string,
-) => {
+const pushIfBlank = (errors: SurvivorDefinitionValidationError[], path: string, value: string) => {
   if (value.trim().length <= 0) {
     errors.push({
       path,
@@ -170,11 +163,7 @@ const pushIfBlank = (
   }
 }
 
-const pushDuplicates = (
-  errors: SurvivorDefinitionValidationError[],
-  ids: string[],
-  path: string,
-) => {
+const pushDuplicates = (errors: SurvivorDefinitionValidationError[], ids: string[], path: string) => {
   const seen = new Set<string>()
   for (const id of ids) {
     if (seen.has(id)) {
@@ -188,7 +177,9 @@ const pushDuplicates = (
   }
 }
 
-export const validateSurvivorModeDefinition = (definition: SurvivorModeDefinition): SurvivorDefinitionValidationError[] => {
+export const validateSurvivorModeDefinition = (
+  definition: SurvivorModeDefinition,
+): SurvivorDefinitionValidationError[] => {
   const errors: SurvivorDefinitionValidationError[] = []
 
   pushIfBlank(errors, "title", definition.title)

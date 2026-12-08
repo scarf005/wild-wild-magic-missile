@@ -49,7 +49,9 @@ export interface FlowerSpawnOptions {
 }
 
 const toHex = (value: number) => {
-  return Math.round(clamp(value, 0, 255)).toString(16).padStart(2, "0")
+  return Math.round(clamp(value, 0, 255))
+    .toString(16)
+    .padStart(2, "0")
 }
 
 const bloodify = (hex: string, darkness = 0.62, redBoost = 34) => {
@@ -271,10 +273,9 @@ const pickFlowerPosition = (
   for (let attempt = 0; attempt < FLOWER_PUSH_ATTEMPTS; attempt += 1) {
     const rawDistanceFactor = seeded01(seed + attempt * 1.13)
     const biasedDistanceFactor = Math.pow(rawDistanceFactor, 0.65)
-    const distance = (
-          FLOWER_DISTANCE_MIN +
-          biasedDistanceFactor * (FLOWER_DISTANCE_MAX - FLOWER_DISTANCE_MIN)
-        ) * directionalScale + attempt * FLOWER_PUSH_DISTANCE_STEP
+    const distance =
+      (FLOWER_DISTANCE_MIN + biasedDistanceFactor * (FLOWER_DISTANCE_MAX - FLOWER_DISTANCE_MIN)) * directionalScale +
+      attempt * FLOWER_PUSH_DISTANCE_STEP
     const forwardJitter = seededRange(seed + attempt * 2.31, -FLOWER_FORWARD_JITTER, FLOWER_FORWARD_JITTER)
     const lateralJitter = seededRange(seed + attempt * 3.41, -FLOWER_LATERAL_JITTER, FLOWER_LATERAL_JITTER)
     const candidateX = originX + spreadX * (distance + forwardJitter) + lateralX * lateralJitter
@@ -323,12 +324,8 @@ export const spawnFlowers = (
   const originX = x + nx * FLOWER_BACK_OFFSET
   const originY = y + ny * FLOWER_BACK_OFFSET
   const bloomScale = clamp(sizeScale, FLOWER_SIZE_SCALE_MIN, FLOWER_SIZE_SCALE_MAX)
-  const baseSeed = ownerSeed(ownerId) * 0.0001 +
-    x * 0.73 +
-    y * 1.17 +
-    nx * 2.11 +
-    ny * 2.67 +
-    world.playerFlowerTotal * 0.0023
+  const baseSeed =
+    ownerSeed(ownerId) * 0.0001 + x * 0.73 + y * 1.17 + nx * 2.11 + ny * 2.67 + world.playerFlowerTotal * 0.0023
 
   for (let index = 0; index < amount; index += 1) {
     const flowerSeed = baseSeed + index * 0.619
@@ -380,16 +377,13 @@ export const spawnFlowers = (
     }
     flower.team = palette.team
     flower.ownerId = scoreOwnerId
-    const colorVariantIndex = Math.floor(seeded01(flowerSeed + 6.43) * FLOWER_COLOR_VARIANTS.length) %
-      FLOWER_COLOR_VARIANTS.length
+    const colorVariantIndex =
+      Math.floor(seeded01(flowerSeed + 6.43) * FLOWER_COLOR_VARIANTS.length) % FLOWER_COLOR_VARIANTS.length
     const colorOffset = FLOWER_COLOR_VARIANTS[colorVariantIndex]
     flower.color = shiftHex(palette.color, colorOffset)
     flower.accent = shiftHex(palette.accent, Math.round(colorOffset * 0.6))
     flower.scorched = isBurnt
-    flower.position.set(
-      spawnX,
-      spawnY,
-    )
+    flower.position.set(spawnX, spawnY)
     limitToArena(flower.position, 0.2, world.arenaRadius)
     flower.bloomWeight = bloomWeight
     flower.prevInCell = -1
@@ -472,7 +466,9 @@ export const randomFlowerBurst = (damage: number, impactSpeed: number): FlowerBu
   return {
     amount: Math.max(
       2,
-      Math.round(randomInt(FLOWER_AMOUNT_MIN, FLOWER_AMOUNT_MAX) * amountScale * FLOWER_AMOUNT_MULTIPLIER * FLOWER_AMOUNT_SCALE),
+      Math.round(
+        randomInt(FLOWER_AMOUNT_MIN, FLOWER_AMOUNT_MAX) * amountScale * FLOWER_AMOUNT_MULTIPLIER * FLOWER_AMOUNT_SCALE,
+      ),
     ),
     sizeScale,
   }

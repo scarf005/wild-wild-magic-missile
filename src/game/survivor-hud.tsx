@@ -44,7 +44,9 @@ export const SurvivorHud = () => {
         <div class="survivor-top-chip">Time {formatTime(timeRemainingSignal.value)}</div>
         <div class="survivor-top-chip">FPS {Math.round(fps)}</div>
         <div class="survivor-top-stat">
-          <div class="survivor-top-label">HP {hp.hp}/{hp.maxHp}</div>
+          <div class="survivor-top-label">
+            HP {hp.hp}/{hp.maxHp}
+          </div>
           <div class="survivor-hp-track survivor-track-compact">
             <div class="survivor-hp-fill" style={{ width: `${hpPercent}%` }} />
           </div>
@@ -54,21 +56,28 @@ export const SurvivorHud = () => {
           <div class="survivor-xp-track survivor-track-compact">
             <div class="survivor-xp-fill" style={{ width: `${xpPercent}%` }} />
           </div>
-          <div class="survivor-top-detail">{xp.xp}/{xp.nextLevelXp}</div>
+          <div class="survivor-top-detail">
+            {xp.xp}/{xp.nextLevelXp}
+          </div>
         </div>
-        <div class="survivor-top-chip">{primaryWeaponSignal.value} | {primaryAmmoSignal.value}</div>
+        <div class="survivor-top-chip">
+          {primaryWeaponSignal.value} | {primaryAmmoSignal.value}
+        </div>
       </div>
 
       <div class="survivor-hud-left">
         <div class="survivor-panel">
           <div class="survivor-panel-title">Perks</div>
-          {perks.length <= 0
-            ? <div class="survivor-panel-text">No perks yet</div>
-            : perks.map((perk) => (
+          {perks.length <= 0 ? (
+            <div class="survivor-panel-text">No perks yet</div>
+          ) : (
+            perks.map((perk) => (
               <div key={perk.id} class="survivor-panel-text">
-                {perk.label}{perk.stacks > 1 ? ` x${perk.stacks}` : ""}
+                {perk.label}
+                {perk.stacks > 1 ? ` x${perk.stacks}` : ""}
               </div>
-            ))}
+            ))
+          )}
         </div>
       </div>
 
@@ -127,14 +136,18 @@ export const SurvivorHud = () => {
                   }}
                 >
                   <div class="survivor-perk-icon-wrap">
-                    {getItemSpritePath(choice.icon)
-                      ? <img src={getItemSpritePath(choice.icon)} class="survivor-perk-icon" alt="" />
-                      : <span class="survivor-perk-icon-fallback">{choice.label.slice(0, 2).toUpperCase()}</span>}
+                    {getItemSpritePath(choice.icon) ? (
+                      <img src={getItemSpritePath(choice.icon)} class="survivor-perk-icon" alt="" />
+                    ) : (
+                      <span class="survivor-perk-icon-fallback">{choice.label.slice(0, 2).toUpperCase()}</span>
+                    )}
                   </div>
                   <div class="survivor-perk-header">
                     <div class="survivor-perk-school">{choice.school === "pyrogenics" ? "Pyrogenics" : "Neutral"}</div>
                     <div class="survivor-perk-progress">
-                      {choice.stacks > 0 ? `Upgrade ${choice.stacks}/${choice.maxStacks}` : `New perk 0/${choice.maxStacks}`}
+                      {choice.stacks > 0
+                        ? `Upgrade ${choice.stacks}/${choice.maxStacks}`
+                        : `New perk 0/${choice.maxStacks}`}
                     </div>
                   </div>
                   <div class="survivor-perk-label">{choice.label}</div>

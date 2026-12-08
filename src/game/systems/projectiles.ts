@@ -142,10 +142,10 @@ const ricochetBallisticProjectile = (
   const tangentVelocityX = projectile.velocity.x - normalVelocityX
   const tangentVelocityY = projectile.velocity.y - normalVelocityY
 
-  projectile.velocity.x = -normalVelocityX * BALLISTIC_RICOCHET_RESTITUTION +
-    tangentVelocityX * BALLISTIC_RICOCHET_TANGENT_FRICTION
-  projectile.velocity.y = -normalVelocityY * BALLISTIC_RICOCHET_RESTITUTION +
-    tangentVelocityY * BALLISTIC_RICOCHET_TANGENT_FRICTION
+  projectile.velocity.x =
+    -normalVelocityX * BALLISTIC_RICOCHET_RESTITUTION + tangentVelocityX * BALLISTIC_RICOCHET_TANGENT_FRICTION
+  projectile.velocity.y =
+    -normalVelocityY * BALLISTIC_RICOCHET_RESTITUTION + tangentVelocityY * BALLISTIC_RICOCHET_TANGENT_FRICTION
 
   projectile.velocity.x *= 0.78
   projectile.velocity.y *= 0.78
@@ -181,11 +181,7 @@ export interface ProjectileDeps {
 export const updateProjectiles = (world: WorldState, dt: number, deps: ProjectileDeps) => {
   const broadphase = buildProjectileBroadphase(world)
 
-  const deactivateProjectile = (
-    projectileIndex: number,
-    createFlamePatch: boolean,
-    explode = false,
-  ) => {
+  const deactivateProjectile = (projectileIndex: number, createFlamePatch: boolean, explode = false) => {
     const projectile = world.projectiles[projectileIndex]
     if (!projectile.active) {
       return
@@ -275,8 +271,10 @@ export const updateProjectiles = (world: WorldState, dt: number, deps: Projectil
           }
 
           const fuseRadius = unit.radius + projectile.radius + ROCKET_PROXIMITY_RADIUS
-          return distSquared(unit.position.x, unit.position.y, projectile.position.x, projectile.position.y) <=
+          return (
+            distSquared(unit.position.x, unit.position.y, projectile.position.x, projectile.position.y) <=
             fuseRadius * fuseRadius
+          )
         },
       )
 
@@ -306,7 +304,8 @@ export const updateProjectiles = (world: WorldState, dt: number, deps: Projectil
             }
 
             const fuseRadius = unit.radius + projectile.radius + GRENADE_PROXIMITY_RADIUS
-            return distToSegmentSquared(
+            return (
+              distToSegmentSquared(
                 unit.position.x,
                 unit.position.y,
                 previousX,
@@ -315,6 +314,7 @@ export const updateProjectiles = (world: WorldState, dt: number, deps: Projectil
                 projectile.position.y,
               ) <=
               fuseRadius * fuseRadius
+            )
           },
         )
 
@@ -361,9 +361,11 @@ export const updateProjectiles = (world: WorldState, dt: number, deps: Projectil
           const tangentVelocityX = projectile.velocity.x - normalVelocityX
           const tangentVelocityY = projectile.velocity.y - normalVelocityY
 
-          projectile.velocity.x = -normalVelocityX * GRENADE_PROJECTILE_RICOCHET_RESTITUTION +
+          projectile.velocity.x =
+            -normalVelocityX * GRENADE_PROJECTILE_RICOCHET_RESTITUTION +
             tangentVelocityX * GRENADE_PROJECTILE_RICOCHET_TANGENT_FRICTION
-          projectile.velocity.y = -normalVelocityY * GRENADE_PROJECTILE_RICOCHET_RESTITUTION +
+          projectile.velocity.y =
+            -normalVelocityY * GRENADE_PROJECTILE_RICOCHET_RESTITUTION +
             tangentVelocityY * GRENADE_PROJECTILE_RICOCHET_TANGENT_FRICTION
 
           const ricochetJitter = (Math.random() * 2 - 1) * GRENADE_PROJECTILE_RICOCHET_RANDOM_RADIANS
@@ -378,8 +380,8 @@ export const updateProjectiles = (world: WorldState, dt: number, deps: Projectil
           projectile.position.y += normalY * 0.02
           projectile.ricochets += 1
 
-          const ricochetSpeedSquared = projectile.velocity.x * projectile.velocity.x +
-            projectile.velocity.y * projectile.velocity.y
+          const ricochetSpeedSquared =
+            projectile.velocity.x * projectile.velocity.x + projectile.velocity.y * projectile.velocity.y
           if (ricochetSpeedSquared < GRENADE_PROJECTILE_RICOCHET_MIN_SPEED * GRENADE_PROJECTILE_RICOCHET_MIN_SPEED) {
             deactivateProjectile(projectileIndex, true, true)
           }
@@ -392,8 +394,12 @@ export const updateProjectiles = (world: WorldState, dt: number, deps: Projectil
     } else if (deps.hitObstacle(projectileIndex)) {
       if (projectile.kind === "ballistic" && projectile.ballisticRicochetRemaining > 0) {
         ricochetBallisticProjectile(world, projectile, previousX, previousY)
-        const ballisticSpeedSquared = projectile.velocity.x * projectile.velocity.x + projectile.velocity.y * projectile.velocity.y
-        if (ballisticSpeedSquared < BALLISTIC_RICOCHET_MIN_SPEED * BALLISTIC_RICOCHET_MIN_SPEED || projectile.damage < 0.8) {
+        const ballisticSpeedSquared =
+          projectile.velocity.x * projectile.velocity.x + projectile.velocity.y * projectile.velocity.y
+        if (
+          ballisticSpeedSquared < BALLISTIC_RICOCHET_MIN_SPEED * BALLISTIC_RICOCHET_MIN_SPEED ||
+          projectile.damage < 0.8
+        ) {
           deactivateProjectile(projectileIndex, true)
         }
         continue
@@ -423,7 +429,8 @@ export const updateProjectiles = (world: WorldState, dt: number, deps: Projectil
           previousY,
           projectile.position.x,
           projectile.position.y,
-        ) > hitDistance * hitDistance
+        ) >
+        hitDistance * hitDistance
       ) {
         return false
       }

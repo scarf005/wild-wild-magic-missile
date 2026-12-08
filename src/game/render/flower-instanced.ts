@@ -126,17 +126,7 @@ const createTexture = (gl: WebGL2RenderingContext) => {
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST)
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
-  gl.texImage2D(
-    gl.TEXTURE_2D,
-    0,
-    gl.RGBA,
-    1,
-    1,
-    0,
-    gl.RGBA,
-    gl.UNSIGNED_BYTE,
-    new Uint8Array([255, 255, 255, 255]),
-  )
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([255, 255, 255, 255]))
 
   return texture
 }
@@ -467,20 +457,7 @@ void main() {
   gl.bindVertexArray(vao)
 
   gl.bindBuffer(gl.ARRAY_BUFFER, quadBuffer)
-  gl.bufferData(
-    gl.ARRAY_BUFFER,
-    new Float32Array([
-      -1,
-      -1,
-      1,
-      -1,
-      -1,
-      1,
-      1,
-      1,
-    ]),
-    gl.STATIC_DRAW,
-  )
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW)
   gl.enableVertexAttribArray(0)
   gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 2 * 4, 0)
 
@@ -509,20 +486,7 @@ void main() {
   gl.bindVertexArray(quadVao)
 
   gl.bindBuffer(gl.ARRAY_BUFFER, quadStaticBuffer)
-  gl.bufferData(
-    gl.ARRAY_BUFFER,
-    new Float32Array([
-      -1,
-      -1,
-      1,
-      -1,
-      -1,
-      1,
-      1,
-      1,
-    ]),
-    gl.STATIC_DRAW,
-  )
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW)
   gl.enableVertexAttribArray(0)
   gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 2 * 4, 0)
 
@@ -559,20 +523,7 @@ void main() {
   gl.bindVertexArray(trailVao)
 
   gl.bindBuffer(gl.ARRAY_BUFFER, trailStaticBuffer)
-  gl.bufferData(
-    gl.ARRAY_BUFFER,
-    new Float32Array([
-      -1,
-      -1,
-      1,
-      -1,
-      -1,
-      1,
-      1,
-      1,
-    ]),
-    gl.STATIC_DRAW,
-  )
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW)
   gl.enableVertexAttribArray(0)
   gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 2 * 4, 0)
 
@@ -762,9 +713,14 @@ interface RenderObstacleFxInstancesArgs {
   clearCanvas?: boolean
 }
 
-export const renderObstacleFxInstances = (
-  { context, world, cameraX, cameraY, drawToContext = true, clearCanvas = true }: RenderObstacleFxInstancesArgs,
-) => {
+export const renderObstacleFxInstances = ({
+  context,
+  world,
+  cameraX,
+  cameraY,
+  drawToContext = true,
+  clearCanvas = true,
+}: RenderObstacleFxInstancesArgs) => {
   const state = initFlowerGpuState()
   if (!state) {
     return false
@@ -917,17 +873,15 @@ interface RenderFlightTrailInstancesArgs {
   forceComposite?: boolean
 }
 
-export const renderFlightTrailInstances = (
-  {
-    context,
-    world,
-    cameraX,
-    cameraY,
-    drawToContext = true,
-    clearCanvas = true,
-    forceComposite = false,
-  }: RenderFlightTrailInstancesArgs,
-) => {
+export const renderFlightTrailInstances = ({
+  context,
+  world,
+  cameraX,
+  cameraY,
+  drawToContext = true,
+  clearCanvas = true,
+  forceComposite = false,
+}: RenderFlightTrailInstancesArgs) => {
   const state = initFlowerGpuState()
   if (!state) {
     return false

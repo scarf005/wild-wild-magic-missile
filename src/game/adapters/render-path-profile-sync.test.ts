@@ -48,12 +48,24 @@ test("computeRenderPathWindowRateSnapshot reports windowed merged/split and pick
 
   computeRenderPathWindowRateSnapshot(
     history,
-    createSnapshot({ frames: 100, pickupVisibleFrames: 60, pickupHiddenFrames: 40, mergedCompositeFrames: 40, splitCompositeFrames: 20 }),
+    createSnapshot({
+      frames: 100,
+      pickupVisibleFrames: 60,
+      pickupHiddenFrames: 40,
+      mergedCompositeFrames: 40,
+      splitCompositeFrames: 20,
+    }),
   )
 
   const rates = computeRenderPathWindowRateSnapshot(
     history,
-    createSnapshot({ frames: 130, pickupVisibleFrames: 80, pickupHiddenFrames: 50, mergedCompositeFrames: 55, splitCompositeFrames: 30 }),
+    createSnapshot({
+      frames: 130,
+      pickupVisibleFrames: 80,
+      pickupHiddenFrames: 50,
+      mergedCompositeFrames: 55,
+      splitCompositeFrames: 30,
+    }),
   )
 
   assertEquals(rates.sampleFrames, 30)

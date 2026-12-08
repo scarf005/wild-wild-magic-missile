@@ -15,27 +15,16 @@ test("applyDamage keeps vectors finite for zero impact direction", () => {
   world.units = [attacker, target]
   world.bots = [target]
 
-  applyDamage(
-    world,
-    target.id,
-    2,
-    attacker.id,
-    attacker.team,
-    target.position.x,
-    target.position.y,
-    0,
-    0,
-    {
-      allocPopup: () => world.damagePopups[0],
-      spawnFlowers: () => {},
-      respawnUnit: () => {},
-      onSfxHit: () => {},
-      onSfxDeath: () => {},
-      onSfxPlayerDeath: () => {},
-      onSfxPlayerKill: () => {},
-      onPlayerHpChanged: () => {},
-    },
-  )
+  applyDamage(world, target.id, 2, attacker.id, attacker.team, target.position.x, target.position.y, 0, 0, {
+    allocPopup: () => world.damagePopups[0],
+    spawnFlowers: () => {},
+    respawnUnit: () => {},
+    onSfxHit: () => {},
+    onSfxDeath: () => {},
+    onSfxPlayerDeath: () => {},
+    onSfxPlayerKill: () => {},
+    onPlayerHpChanged: () => {},
+  })
 
   assertEquals(Number.isFinite(target.velocity.x), true)
   assertEquals(Number.isFinite(target.velocity.y), true)
@@ -53,28 +42,17 @@ test("applyDamage honors injected infinite hp toggle for player targets", () => 
   world.units = [player, attacker]
   world.bots = [attacker]
 
-  applyDamage(
-    world,
-    player.id,
-    5,
-    attacker.id,
-    attacker.team,
-    player.position.x,
-    player.position.y,
-    1,
-    0,
-    {
-      allocPopup: () => world.damagePopups[0],
-      spawnFlowers: () => {},
-      respawnUnit: () => {},
-      onSfxHit: () => {},
-      onSfxDeath: () => {},
-      onSfxPlayerDeath: () => {},
-      onSfxPlayerKill: () => {},
-      onPlayerHpChanged: () => {},
-      isInfiniteHpEnabled: () => true,
-    },
-  )
+  applyDamage(world, player.id, 5, attacker.id, attacker.team, player.position.x, player.position.y, 1, 0, {
+    allocPopup: () => world.damagePopups[0],
+    spawnFlowers: () => {},
+    respawnUnit: () => {},
+    onSfxHit: () => {},
+    onSfxDeath: () => {},
+    onSfxPlayerDeath: () => {},
+    onSfxPlayerKill: () => {},
+    onPlayerHpChanged: () => {},
+    isInfiniteHpEnabled: () => true,
+  })
 
   assertEquals(player.hp, player.maxHp)
 })
@@ -93,27 +71,16 @@ test("applyDamage ignores friendly fire from non-self sources", () => {
 
   const hpBefore = target.hp
 
-  applyDamage(
-    world,
-    target.id,
-    4,
-    attacker.id,
-    attacker.team,
-    target.position.x,
-    target.position.y,
-    1,
-    0,
-    {
-      allocPopup: () => world.damagePopups[0],
-      spawnFlowers: () => {},
-      respawnUnit: () => {},
-      onSfxHit: () => {},
-      onSfxDeath: () => {},
-      onSfxPlayerDeath: () => {},
-      onSfxPlayerKill: () => {},
-      onPlayerHpChanged: () => {},
-    },
-  )
+  applyDamage(world, target.id, 4, attacker.id, attacker.team, target.position.x, target.position.y, 1, 0, {
+    allocPopup: () => world.damagePopups[0],
+    spawnFlowers: () => {},
+    respawnUnit: () => {},
+    onSfxHit: () => {},
+    onSfxDeath: () => {},
+    onSfxPlayerDeath: () => {},
+    onSfxPlayerKill: () => {},
+    onPlayerHpChanged: () => {},
+  })
 
   assertEquals(target.hp, hpBefore)
 })
@@ -132,29 +99,18 @@ test("applyDamage heals killer on lethal hit and triggers respawn", () => {
 
   let respawnedId = ""
 
-  applyDamage(
-    world,
-    target.id,
-    3,
-    attacker.id,
-    attacker.team,
-    target.position.x,
-    target.position.y,
-    1,
-    0,
-    {
-      allocPopup: () => world.damagePopups[0],
-      spawnFlowers: () => {},
-      respawnUnit: (unitId) => {
-        respawnedId = unitId
-      },
-      onSfxHit: () => {},
-      onSfxDeath: () => {},
-      onSfxPlayerDeath: () => {},
-      onSfxPlayerKill: () => {},
-      onPlayerHpChanged: () => {},
+  applyDamage(world, target.id, 3, attacker.id, attacker.team, target.position.x, target.position.y, 1, 0, {
+    allocPopup: () => world.damagePopups[0],
+    spawnFlowers: () => {},
+    respawnUnit: (unitId) => {
+      respawnedId = unitId
     },
-  )
+    onSfxHit: () => {},
+    onSfxDeath: () => {},
+    onSfxPlayerDeath: () => {},
+    onSfxPlayerKill: () => {},
+    onPlayerHpChanged: () => {},
+  })
 
   assertEquals(attacker.hp, 7)
   assertEquals(respawnedId, target.id)
@@ -172,29 +128,18 @@ test("applyDamage resolves non-unit source fallback to nearest teammate for attr
 
   let flowerOwnerId = ""
 
-  applyDamage(
-    world,
-    target.id,
-    2,
-    "unknown-source",
-    attacker.team,
-    target.position.x,
-    target.position.y,
-    1,
-    0,
-    {
-      allocPopup: () => world.damagePopups[0],
-      spawnFlowers: (ownerId) => {
-        flowerOwnerId = ownerId
-      },
-      respawnUnit: () => {},
-      onSfxHit: () => {},
-      onSfxDeath: () => {},
-      onSfxPlayerDeath: () => {},
-      onSfxPlayerKill: () => {},
-      onPlayerHpChanged: () => {},
+  applyDamage(world, target.id, 2, "unknown-source", attacker.team, target.position.x, target.position.y, 1, 0, {
+    allocPopup: () => world.damagePopups[0],
+    spawnFlowers: (ownerId) => {
+      flowerOwnerId = ownerId
     },
-  )
+    respawnUnit: () => {},
+    onSfxHit: () => {},
+    onSfxDeath: () => {},
+    onSfxPlayerDeath: () => {},
+    onSfxPlayerKill: () => {},
+    onPlayerHpChanged: () => {},
+  })
 
   assertEquals(flowerOwnerId, attacker.id)
 })
@@ -251,32 +196,21 @@ test("applyDamage skips dead-team fallback attribution for non-unit sources", ()
   let killerId = ""
   let respawnedId = ""
 
-  applyDamage(
-    world,
-    target.id,
-    2,
-    "unknown-source",
-    deadFallback.team,
-    target.position.x,
-    target.position.y,
-    1,
-    0,
-    {
-      allocPopup: () => world.damagePopups[0],
-      spawnFlowers: () => {},
-      respawnUnit: (unitId) => {
-        respawnedId = unitId
-      },
-      onUnitKilled: (_killed, _isSuicide, killer) => {
-        killerId = killer?.id ?? ""
-      },
-      onSfxHit: () => {},
-      onSfxDeath: () => {},
-      onSfxPlayerDeath: () => {},
-      onSfxPlayerKill: () => {},
-      onPlayerHpChanged: () => {},
+  applyDamage(world, target.id, 2, "unknown-source", deadFallback.team, target.position.x, target.position.y, 1, 0, {
+    allocPopup: () => world.damagePopups[0],
+    spawnFlowers: () => {},
+    respawnUnit: (unitId) => {
+      respawnedId = unitId
     },
-  )
+    onUnitKilled: (_killed, _isSuicide, killer) => {
+      killerId = killer?.id ?? ""
+    },
+    onSfxHit: () => {},
+    onSfxDeath: () => {},
+    onSfxPlayerDeath: () => {},
+    onSfxPlayerKill: () => {},
+    onPlayerHpChanged: () => {},
+  })
 
   assertEquals(killerId, "")
   assertEquals(deadFallback.hp, 0)

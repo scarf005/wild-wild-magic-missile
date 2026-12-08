@@ -33,10 +33,7 @@ export const botFaction = (index: number): FactionDescriptor => ({
 })
 
 export const buildFactions = (botCount: number): FactionDescriptor[] => {
-  return [
-    playerFaction(),
-    ...Array.from({ length: botCount }, (_, index) => botFaction(index)),
-  ]
+  return [playerFaction(), ...Array.from({ length: botCount }, (_, index) => botFaction(index))]
 }
 
 export const createFactionFlowerCounts = (factions: FactionDescriptor[]): Record<string, number> => {

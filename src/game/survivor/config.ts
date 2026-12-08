@@ -92,26 +92,10 @@ export const sampleSurvivorPressureDirector = (
   const curve = samplePressureCurve(elapsedSeconds)
   const spike = samplePressureSpike(elapsedSeconds)
 
-  const ratio = clamp(
-    curve.targetRatio + (spike?.targetRatioBonus ?? 0),
-    0,
-    1,
-  )
-  const activeBotTarget = clamp(
-    Math.round(maxActiveBots * ratio),
-    1,
-    Math.max(1, maxActiveBots),
-  )
-  const spawnIntervalSeconds = clamp(
-    curve.spawnIntervalSeconds * (spike?.intervalScale ?? 1),
-    0.6,
-    12,
-  )
-  const spawnBatch = clamp(
-    curve.spawnBatch + (spike?.spawnBatchBonus ?? 0),
-    1,
-    8,
-  )
+  const ratio = clamp(curve.targetRatio + (spike?.targetRatioBonus ?? 0), 0, 1)
+  const activeBotTarget = clamp(Math.round(maxActiveBots * ratio), 1, Math.max(1, maxActiveBots))
+  const spawnIntervalSeconds = clamp(curve.spawnIntervalSeconds * (spike?.intervalScale ?? 1), 0.6, 12)
+  const spawnBatch = clamp(curve.spawnBatch + (spike?.spawnBatchBonus ?? 0), 1, 8)
 
   return {
     activeBotTarget,

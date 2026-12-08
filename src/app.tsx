@@ -13,11 +13,7 @@ export const App = () => {
   return (
     <main class="survivor-shell">
       <div class="survivor-frame">
-        <canvas
-          ref={canvasNode}
-          class="survivor-canvas"
-          aria-label="Wild Wild Magic Missile"
-        />
+        <canvas ref={canvasNode} class="survivor-canvas" aria-label="Wild Wild Magic Missile" />
         <SurvivorHud />
       </div>
     </main>

@@ -117,9 +117,10 @@ const readStoredDebugOptions = (): DebugOptions => {
       infiniteHp: typeof parsed.infiniteHp === "boolean" ? parsed.infiniteHp : fallback.infiniteHp,
       infiniteReload: typeof parsed.infiniteReload === "boolean" ? parsed.infiniteReload : fallback.infiniteReload,
       gameSpeed: typeof parsed.gameSpeed === "number" ? clampGameSpeed(parsed.gameSpeed) : fallback.gameSpeed,
-      impactFeelLevel: typeof parsed.impactFeelLevel === "number"
-        ? clampImpactFeelLevel(parsed.impactFeelLevel)
-        : fallback.impactFeelLevel,
+      impactFeelLevel:
+        typeof parsed.impactFeelLevel === "number"
+          ? clampImpactFeelLevel(parsed.impactFeelLevel)
+          : fallback.impactFeelLevel,
     }
   } catch {
     return fallback
@@ -151,9 +152,8 @@ const readStoredAudioOptions = (): AudioOptions => {
     const parsed = JSON.parse(raw) as Partial<AudioOptions>
     return {
       musicVolume: typeof parsed.musicVolume === "number" ? clampVolume(parsed.musicVolume) : fallback.musicVolume,
-      effectsVolume: typeof parsed.effectsVolume === "number"
-        ? clampVolume(parsed.effectsVolume)
-        : fallback.effectsVolume,
+      effectsVolume:
+        typeof parsed.effectsVolume === "number" ? clampVolume(parsed.effectsVolume) : fallback.effectsVolume,
     }
   } catch {
     return fallback

@@ -251,11 +251,7 @@ export const updatePickups = (world: WorldState, dt: number, deps: PickupDeps & 
 }
 
 export interface CollectPickupDeps {
-  equipPrimary: (
-    unit: Unit,
-    weaponId: PrimaryWeaponId,
-    ammo: number,
-  ) => PrimaryWeaponId | null
+  equipPrimary: (unit: Unit, weaponId: PrimaryWeaponId, ammo: number) => PrimaryWeaponId | null
   applyPerk: (unit: Unit, perkId: PerkId) => { applied: boolean; stacks: number }
   perkStacks: (unit: Unit, perkId: PerkId) => number
   onPlayerPickup: (weaponId: PrimaryWeaponId) => void
@@ -336,10 +332,7 @@ export const collectNearbyPickup = (world: WorldState, unit: Unit, deps: Collect
       const fallbackAngle = randomRange(0, Math.PI * 2)
       const throwDirX = aimLength > 0.0001 ? -unit.aim.x / aimLength : Math.cos(fallbackAngle)
       const throwDirY = aimLength > 0.0001 ? -unit.aim.y / aimLength : Math.sin(fallbackAngle)
-      pickup.position.set(
-        unit.position.x + throwDirX * dropDistance,
-        unit.position.y + throwDirY * dropDistance,
-      )
+      pickup.position.set(unit.position.x + throwDirX * dropDistance, unit.position.y + throwDirY * dropDistance)
       pickup.velocity.set(throwDirX * EJECTED_PICKUP_THROW_SPEED, throwDirY * EJECTED_PICKUP_THROW_SPEED)
       pickup.throwOwnerId = unit.id
       pickup.throwOwnerTeam = unit.team
